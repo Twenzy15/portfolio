@@ -1,6 +1,6 @@
-# Portfólio — Ian Enison dos Santos Silva
+# Portfólio — Ian Enilson dos Santos Silva
 
-Portfólio pessoal de Ian Enison dos Santos Silva, estudante de Análise e
+Portfólio pessoal de Ian Enilson dos Santos Silva, estudante de Análise e
 Desenvolvimento de Sistemas na UEPB, em busca de estágio ou vaga júnior em
 tecnologia na Paraíba ou remota.
 
