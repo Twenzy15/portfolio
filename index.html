@@ -1,0 +1,847 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Ian Enison dos Santos Silva — Portfólio</title>
+    <meta name="description" content="Portfólio de Ian Enison dos Santos Silva, estudante de Análise e Desenvolvimento de Sistemas na UEPB. Projetos web publicados: Rafa Lanches, Projeto Integrador e Roleta de Skins." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+    <script>document.documentElement.classList.add('js-reveal');</script>
+    <style>
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2rem; }
+      body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+      :root{
+        --bg:#edf0f2;
+        --bg-soft:#e2e7ea;
+        --surface:#ffffff;
+        --surface-2:#f7f9fa;
+        --ink:#101a1e;
+        --ink-2:#3d4c52;
+        --ink-3:#6b7c83;
+        --line:#cfd8dc;
+        --accent:#0b6e5d;
+        --accent-ink:#ffffff;
+        --accent-soft:#d9ece7;
+        --warm:#b45309;
+        --warm-soft:#f7e8d3;
+        --violet:#5b4bc4;
+        --violet-soft:#e6e2f8;
+        --dark-panel:#101a1e;
+        --dark-panel-ink:#eef4f2;
+        --shadow:0 18px 40px rgba(16,26,30,.10);
+        --tilt-shadow:0 28px 52px rgba(16,26,30,.16);
+        --tilt-glow:rgba(11,110,93,.13);
+        --tilt-sheen:rgba(255,255,255,.55);
+        --radius:20px;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#0a0f12;
+          --bg-soft:#0e1518;
+          --surface:#131c20;
+          --surface-2:#182227;
+          --ink:#edf3f1;
+          --ink-2:#b8c7cc;
+          --ink-3:#84969d;
+          --line:#26343a;
+          --accent:#2fbf9f;
+          --accent-ink:#06231c;
+          --accent-soft:#123129;
+          --warm:#f0a13c;
+          --warm-soft:#33230d;
+          --violet:#a394f5;
+          --violet-soft:#241d4d;
+          --dark-panel:#e8efed;
+          --dark-panel-ink:#101a1e;
+          --shadow:0 18px 40px rgba(0,0,0,.45);
+          --tilt-shadow:0 28px 52px rgba(0,0,0,.55);
+          --tilt-glow:rgba(47,191,159,.20);
+          --tilt-sheen:rgba(255,255,255,.14);
+        }
+      }
+
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      @media (prefers-reduced-motion: reduce){
+        html{scroll-behavior:auto}
+        *,*::before,*::after{animation:none!important;transition:none!important}
+      }
+      body{
+        margin:0;background:var(--bg);color:var(--ink);
+        font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+        font-size:16.5px;line-height:1.6;
+        -webkit-font-smoothing:antialiased;
+      }
+      h1,h2,h3{font-family:"Bricolage Grotesque","Public Sans",sans-serif;line-height:1.08;margin:0;letter-spacing:-.01em}
+      p{margin:0}
+      a{color:inherit}
+      .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+      .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+      /* ---------- top nav ---------- */
+      .topbar{
+        position:sticky;top:0;z-index:40;
+        background:color-mix(in srgb, var(--bg) 88%, transparent);
+        backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+        border-bottom:1px solid var(--line);
+      }
+      .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:58px}
+      .topbar .who{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.02rem;text-decoration:none;white-space:nowrap}
+      .topbar .who span{color:var(--accent)}
+      nav.links{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+      nav.links a{
+        text-decoration:none;font-size:.92rem;font-weight:600;color:var(--ink-2);
+        padding:10px 12px;border-radius:10px;min-height:40px;display:inline-flex;align-items:center;
+      }
+      nav.links a:hover,nav.links a:focus-visible{background:var(--surface);color:var(--ink)}
+      @media (max-width:560px){ nav.links a{padding:10px 8px;font-size:.86rem} .topbar .who{font-size:.95rem} }
+
+      /* ---------- hero ---------- */
+      .hero{padding:56px 0 8px}
+      .hero-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:36px;align-items:start}
+      @media (max-width:860px){ .hero-grid{grid-template-columns:1fr} .hero{padding-top:36px} }
+      .avail{
+        display:inline-flex;align-items:center;gap:9px;
+        background:var(--accent-soft);color:var(--accent);
+        font-weight:700;font-size:.86rem;padding:8px 14px;border-radius:999px;margin-bottom:22px;
+      }
+      .avail i{width:9px;height:9px;border-radius:50%;background:var(--accent);flex:none}
+      @media (prefers-reduced-motion: no-preference){
+        .avail i{animation:pulse 2.2s ease-in-out infinite}
+        @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+      }
+      h1{font-size:clamp(2.5rem,6.2vw,4.3rem);font-weight:800}
+      h1 .thin{display:block;font-weight:500;color:var(--ink-2);font-size:.52em;letter-spacing:0;margin-top:10px;line-height:1.25}
+      h1 .thin b{color:var(--accent);font-weight:700}
+      .hero-lede{margin-top:20px;color:var(--ink-2);font-size:1.08rem;max-width:34rem}
+      .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+      .btn{
+        display:inline-flex;align-items:center;gap:9px;text-decoration:none;
+        font-weight:700;font-size:.98rem;padding:12px 20px;border-radius:13px;min-height:48px;
+        border:1.5px solid var(--ink);transition:transform .15s ease, background .15s ease;
+      }
+      .btn svg{width:19px;height:19px;flex:none}
+      .btn-primary{background:var(--ink);color:var(--bg)}
+      .btn-ghost{background:transparent;color:var(--ink)}
+      .btn:hover{transform:translateY(-2px)}
+      .btn-primary:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+      .hero-facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:30px;color:var(--ink-3);font-size:.92rem;font-weight:600}
+      .hero-facts span{display:inline-flex;align-items:center;gap:7px}
+      .hero-facts svg{width:16px;height:16px;color:var(--accent)}
+
+      /* GitHub profile card */
+      .gh-card{
+        background:var(--dark-panel);color:var(--dark-panel-ink);
+        border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);
+      }
+      .gh-head{display:flex;align-items:center;gap:16px}
+      .gh-head img{width:74px;height:74px;border-radius:18px;object-fit:cover;flex:none}
+      .gh-head .name{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.25rem;line-height:1.15}
+      .gh-head .handle{font-family:"JetBrains Mono",monospace;font-size:.88rem;opacity:.75}
+      .gh-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:22px;text-align:center}
+      .gh-stats div{background:rgba(127,150,155,.16);border-radius:13px;padding:12px 4px}
+      .gh-stats b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.35rem;line-height:1.1}
+      .gh-stats span{font-size:.74rem;font-weight:600;opacity:.72;text-transform:uppercase;letter-spacing:.06em}
+      .gh-card a.gh-link{
+        display:flex;align-items:center;justify-content:space-between;gap:10px;
+        margin-top:20px;text-decoration:none;font-weight:700;font-size:.95rem;
+        border:1.5px solid currentColor;border-radius:12px;padding:11px 16px;min-height:48px;
+      }
+      .gh-card a.gh-link:hover{opacity:.85}
+      .gh-note{margin-top:14px;font-size:.82rem;opacity:.65}
+
+      /* ---------- fact strip ---------- */
+      .strip{margin:48px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+      .strip-in{display:flex;flex-wrap:wrap}
+      .strip div{flex:1 1 200px;padding:18px 20px 18px 0}
+      .strip b{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.05rem}
+      .strip span{color:var(--ink-3);font-size:.9rem}
+
+      /* ---------- sections ---------- */
+      section{padding:64px 0 0}
+      .sec-head{max-width:44rem;margin-bottom:30px}
+      .sec-head h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800}
+      .sec-head p{margin-top:10px;color:var(--ink-2)}
+      .kicker{font-family:"JetBrains Mono",monospace;font-size:.8rem;font-weight:600;color:var(--accent);margin-bottom:12px}
+
+      .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+      @media (max-width:760px){.about-grid{grid-template-columns:1fr}}
+      .about-grid .panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+      .about-grid h3{font-size:1.18rem;margin-bottom:10px}
+      .about-grid p{color:var(--ink-2)}
+      .about-grid p + p{margin-top:10px}
+
+      /* ---------- projects ---------- */
+      .duo{
+        background:var(--surface);border:1px solid var(--line);border-radius:26px;
+        padding:26px;box-shadow:var(--shadow);
+      }
+      .duo-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:8px}
+      .duo-head h3{font-size:1.3rem}
+      .link-badge{
+        display:inline-flex;align-items:center;gap:8px;background:var(--warm-soft);color:var(--warm);
+        font-weight:700;font-size:.84rem;padding:7px 13px;border-radius:999px;
+      }
+      .link-badge svg{width:16px;height:16px}
+      .duo-sub{color:var(--ink-2);max-width:46rem}
+      .duo-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:stretch;margin-top:24px}
+      @media (max-width:820px){ .duo-grid{grid-template-columns:1fr} }
+      .connector{display:flex;align-items:center;justify-content:center}
+      .connector .wire{
+        display:flex;align-items:center;justify-content:center;
+        width:52px;height:52px;border-radius:50%;
+        background:var(--warm);color:#fff;flex:none;
+      }
+      .connector .wire svg{width:26px;height:26px}
+      @media (max-width:820px){ .connector .wire{transform:rotate(90deg)} }
+      .proj{
+        background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius);
+        padding:24px;display:flex;flex-direction:column;gap:12px;
+        position:relative;overflow:hidden;transform-style:preserve-3d;
+      }
+      /* Perspectiva pros cards inclinarem em 3D sem achatar */
+      .duo-grid,.solo,.about-grid,.skills{perspective:1100px}
+      /* Cards com tilt: projetos, painéis do Sobre e cards de Habilidades */
+      .about-grid .panel,.skill{position:relative;overflow:hidden;transform-style:preserve-3d}
+      /* Brilho que acompanha o cursor por dentro do card:
+         --mx / --my são atualizados pelo JS a cada movimento do mouse */
+      .proj::before,.about-grid .panel::before,.skill::before{
+        content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+        background:
+          radial-gradient(340px circle at var(--mx,50%) var(--my,50%), var(--tilt-sheen), transparent 65%),
+          radial-gradient(560px circle at var(--mx,50%) var(--my,50%), var(--tilt-glow), transparent 70%);
+        opacity:0;transition:opacity .35s ease;z-index:0;
+      }
+      .proj > *, .about-grid .panel > *, .skill > *{position:relative;z-index:1}
+      @media (hover:hover) and (pointer:fine){
+        .proj:hover::before,.about-grid .panel:hover::before,.skill:hover::before{opacity:1}
+        .proj.is-tilting,.about-grid .panel.is-tilting,.skill.is-tilting{box-shadow:var(--tilt-shadow);border-color:color-mix(in srgb, var(--accent) 38%, var(--line))}
+      }
+      @media (prefers-reduced-motion: reduce){
+        .proj::before,.about-grid .panel::before,.skill::before{display:none}
+      }
+      .proj .role{font-family:"JetBrains Mono",monospace;font-size:.76rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase}
+      .proj.teoria .role{color:var(--violet)}
+      .proj.pratica .role{color:var(--warm)}
+      .proj h4{font-family:"Bricolage Grotesque",sans-serif;font-size:1.45rem;line-height:1.15;margin:0}
+      .proj p{color:var(--ink-2);font-size:.97rem}
+      .proj ul{margin:2px 0 0;padding:0;list-style:none;display:grid;gap:7px}
+      .proj ul li{display:flex;gap:9px;color:var(--ink-2);font-size:.93rem}
+      .proj ul li svg{width:16px;height:16px;flex:none;margin-top:4px;color:var(--accent)}
+      .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:auto;padding-top:6px}
+      .tags span{font-family:"JetBrains Mono",monospace;font-size:.74rem;font-weight:600;background:var(--bg-soft);border:1px solid var(--line);color:var(--ink-2);padding:5px 10px;border-radius:999px}
+      .proj-links{display:flex;flex-wrap:wrap;gap:10px}
+      .proj-links a{
+        display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:.9rem;
+        padding:10px 15px;border-radius:11px;min-height:44px;border:1.5px solid var(--ink);
+      }
+      .proj-links a.live{background:var(--ink);color:var(--bg)}
+      .proj-links a:hover{opacity:.85}
+      .proj-links svg{width:16px;height:16px}
+      .duo-foot{
+        margin-top:22px;background:var(--accent-soft);border-radius:14px;padding:16px 18px;
+        color:var(--ink);font-size:.96rem;
+      }
+      .duo-foot b{color:var(--accent)}
+
+      .solo{margin-top:22px}
+      .solo .proj{padding:28px}
+      .solo-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:26px}
+      @media (max-width:820px){.solo-grid{grid-template-columns:1fr}}
+      .solo .role{color:var(--accent)}
+      .feat-list{display:grid;grid-template-columns:1fr 1fr;gap:9px 18px;margin:0;padding:0;list-style:none}
+      @media (max-width:520px){.feat-list{grid-template-columns:1fr}}
+      .feat-list li{display:flex;gap:9px;color:var(--ink-2);font-size:.94rem}
+      .feat-list li svg{width:16px;height:16px;flex:none;margin-top:4px;color:var(--accent)}
+
+      /* ---------- skills ---------- */
+      .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+      @media (max-width:860px){.skills{grid-template-columns:repeat(2,1fr)}}
+      @media (max-width:540px){.skills{grid-template-columns:1fr}}
+      .skill{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+      .skill h3{font-size:1.08rem;margin-bottom:6px}
+      .skill p{color:var(--ink-2);font-size:.93rem}
+      .skill .dot{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent);margin-bottom:14px}
+      .skill .dot svg{width:20px;height:20px}
+
+      /* ---------- timeline ---------- */
+      .timeline{border-top:1px solid var(--line)}
+      .t-item{display:grid;grid-template-columns:170px 1fr;gap:22px;padding:22px 0;border-bottom:1px solid var(--line)}
+      @media (max-width:640px){.t-item{grid-template-columns:1fr;gap:4px}}
+      .t-when{font-family:"JetBrains Mono",monospace;font-weight:600;font-size:.88rem;color:var(--accent);padding-top:3px}
+      .t-item h3{font-size:1.12rem;margin-bottom:5px}
+      .t-item p{color:var(--ink-2);max-width:42rem}
+
+      /* ---------- contact ---------- */
+      .contact{
+        margin:70px 0 60px;background:var(--dark-panel);color:var(--dark-panel-ink);
+        border-radius:26px;padding:clamp(28px,5vw,48px);box-shadow:var(--shadow);
+      }
+      .contact h2{font-size:clamp(1.7rem,4vw,2.4rem);font-weight:800;max-width:22ch}
+      .contact p{margin-top:12px;opacity:.82;max-width:36rem}
+      .contact .hero-ctas{margin-top:26px}
+      .contact .btn{border-color:currentColor}
+      .contact .btn-primary{background:var(--dark-panel-ink);color:var(--dark-panel)}
+      .contact .btn-primary:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+      footer{padding:0 0 34px;color:var(--ink-3);font-size:.88rem;display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+
+      /* ---------- scroll reveal (efeito ao rolar) ---------- */
+      /* Só esconde quem vai animar quando há JS (classe .js-reveal no <html>).
+         Sem JS, ou com reduced-motion, tudo fica visível normalmente. */
+      .scroll-progress{
+        position:fixed;top:0;left:0;height:3px;width:100%;z-index:60;
+        background:var(--accent);transform-origin:0 50%;transform:scaleX(0);
+      }
+      @media (prefers-reduced-motion: no-preference){
+        .js-reveal [data-reveal]{
+          opacity:0;transform:translateY(34px);
+          transition:opacity .85s cubic-bezier(.22,1,.36,1),transform .85s cubic-bezier(.22,1,.36,1);
+          transition-delay:var(--reveal-delay,0ms);
+          will-change:opacity,transform;
+        }
+        .js-reveal [data-reveal="left"]{transform:translateX(-36px)}
+        .js-reveal [data-reveal="right"]{transform:translateX(36px)}
+        /* No celular não há espaço lateral: quem viria dos lados sobe de baixo,
+           senão o translate empurra o painel pra fora da tela e rola de lado. */
+        @media (max-width:820px){
+          .js-reveal [data-reveal="left"],.js-reveal [data-reveal="right"]{transform:translateY(30px)}
+        }
+        /* No celular o card do GitHub faz parte do hero empilhado: fica sempre
+           visível, pra o link dele nunca depender de animação pra ser usado. */
+        @media (max-width:860px){
+          .js-reveal .gh-card[data-reveal]{opacity:1;transform:none}
+        }
+        .js-reveal [data-reveal="zoom"]{transform:translateY(22px) scale(.965)}
+        .js-reveal [data-reveal].is-visible{opacity:1;transform:none}
+        .scroll-progress{transition:transform .08s linear}
+      }
+      @media (prefers-reduced-motion: reduce){
+        .scroll-progress{display:none}
+        [data-reveal]{opacity:1!important;transform:none!important}
+      }
+
+      /* ---------- grão sutil sobre a página toda (inspirado na referência) ---------- */
+      .grain{
+        position:fixed;inset:0;z-index:80;pointer-events:none;opacity:.038;
+        background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+        background-size:300px 300px;
+      }
+      @media (prefers-color-scheme: dark){ .grain{opacity:.05} }
+
+      /* ---------- bolinha que segue o cursor (mix-blend: difference) ---------- */
+      /* Escondida por padrão: só aparece quando o JS confirma mouse fino
+         e ausência de reduced-motion, adicionando .has-custom-cursor ao <html>. */
+      .cursor-dot{
+        position:fixed;top:0;left:0;width:12px;height:12px;border-radius:50%;
+        background:#fff;mix-blend-mode:difference;pointer-events:none;
+        z-index:9999;opacity:0;will-change:transform,width,height;display:none;
+      }
+      html.has-custom-cursor .cursor-dot{display:block}
+      /* O cursor nativo continua visível: a bolinha apenas o acompanha,
+         sem escondê-lo (nenhum cursor:none aqui). */
+      @media (hover:none), (pointer:coarse){
+        .cursor-dot{display:none!important}
+      }
+
+      /* ---------- rollover dos links: texto duplicado que desliza pra cima ---------- */
+      .roll{
+        display:inline-block;overflow:hidden;height:1.45em;line-height:1.45em;
+        vertical-align:middle;flex:none;
+      }
+      .roll-track{
+        display:block;transition:transform .38s cubic-bezier(.76,0,.24,1);
+        will-change:transform;
+      }
+      .roll-line{display:block;height:1.45em;line-height:1.45em;white-space:nowrap}
+      a:hover .roll-track, a:focus-visible .roll-track{transform:translateY(-1.45em)}
+      @media (prefers-reduced-motion: reduce){
+        .roll-track{transition:none}
+        a:hover .roll-track, a:focus-visible .roll-track{transform:none}
+      }
+    </style>
+  </head>
+  <body>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
+    <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+    <div class="topbar">
+      <div class="wrap topbar-in">
+        <a class="who" href="#topo">Ian Enison<span>.</span></a>
+        <nav class="links" aria-label="Seções do portfólio">
+          <a href="#sobre"><span class="roll"><span class="roll-track"><span class="roll-line">Sobre</span><span class="roll-line" aria-hidden="true">Sobre</span></span></span></a>
+          <a href="#projetos"><span class="roll"><span class="roll-track"><span class="roll-line">Projetos</span><span class="roll-line" aria-hidden="true">Projetos</span></span></span></a>
+          <a href="#habilidades"><span class="roll"><span class="roll-track"><span class="roll-line">Habilidades</span><span class="roll-line" aria-hidden="true">Habilidades</span></span></span></a>
+          <a href="#trajetoria"><span class="roll"><span class="roll-track"><span class="roll-line">Trajetória</span><span class="roll-line" aria-hidden="true">Trajetória</span></span></span></a>
+          <a href="#contato"><span class="roll"><span class="roll-track"><span class="roll-line">Contato</span><span class="roll-line" aria-hidden="true">Contato</span></span></span></a>
+        </nav>
+      </div>
+    </div>
+
+    <main class="wrap" id="topo">
+
+      <!-- HERO -->
+      <div class="hero">
+        <div class="hero-grid">
+          <div data-reveal-group>
+            <span class="avail" data-reveal><i></i> Buscando estágio em tecnologia — Paraíba ou remoto</span>
+            <h1 data-reveal>Ian Enison dos Santos Silva
+              <span class="thin">Estudante de <b>Análise e Desenvolvimento de Sistemas</b> na UEPB, construindo projetos web de verdade — do cardápio de uma lanchonete a um debate acadêmico sobre loot boxes.</span>
+            </h1>
+            <p class="hero-lede" data-reveal>Estou no semestre 2026.2, cursando Estruturas de Dados, e publico meus projetos no GitHub e na Vercel. Gosto de transformar ideia em página funcionando: com pedido, estoque, inventário e saldo — não só uma tela bonita.</p>
+            <div class="hero-ctas" data-reveal>
+              <a class="btn btn-primary" href="#projetos">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
+                <span class="roll"><span class="roll-track"><span class="roll-line">Ver projetos</span><span class="roll-line" aria-hidden="true">Ver projetos</span></span></span>
+              </a>
+              <a class="btn btn-ghost" href="https://github.com/Twenzy15" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+                <span class="roll"><span class="roll-track"><span class="roll-line">GitHub</span><span class="roll-line" aria-hidden="true">GitHub</span></span></span>
+              </a>
+              <a class="btn btn-ghost" href="https://www.linkedin.com/in/ian-enilson-2a1604384/" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg>
+                <span class="roll"><span class="roll-track"><span class="roll-line">LinkedIn</span><span class="roll-line" aria-hidden="true">LinkedIn</span></span></span>
+              </a>
+            </div>
+            <div class="hero-facts" data-reveal>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12.5V16c0 1.66 2.69 3 6 3s6-1.34 6-3v-3.5"/></svg> ADS — UEPB</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg> Paraíba · aberto a remoto</span>
+              <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg> Semestre 2026.2</span>
+            </div>
+          </div>
+
+          <aside class="gh-card" data-reveal="zoom" aria-label="Perfil no GitHub">
+            <div class="gh-head">
+              <img src="data:image/jpeg;base64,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" alt="Avatar do perfil de Twenzy15 no GitHub" width="74" height="74" />
+              <div>
+                <div class="name">Twenzy15</div>
+                <div class="handle">github.com/Twenzy15</div>
+              </div>
+            </div>
+            <div class="gh-stats">
+              <div><b>21</b><span>repositórios públicos</span></div>
+              <div><b>2022</b><span>no GitHub desde</span></div>
+              <div><b>3</b><span>projetos em destaque</span></div>
+            </div>
+            <a class="gh-link" href="https://github.com/Twenzy15" target="_blank" rel="noopener">
+              <span class="roll"><span class="roll-track"><span class="roll-line">Abrir perfil no GitHub</span><span class="roll-line" aria-hidden="true">Abrir perfil no GitHub</span></span></span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+            </a>
+            <p class="gh-note">Os três projetos abaixo estão publicados e no ar na Vercel.</p>
+          </aside>
+        </div>
+
+        <div class="strip" data-reveal aria-label="Destaques">
+          <div class="strip-in">
+            <div><b>UEPB — ADS</b><span>Graduação em andamento</span></div>
+            <div><b>Estruturas de Dados</b><span>Disciplina atual, 2026.2</span></div>
+            <div><b>DevFest Recife 2026</b><span>Participante — GDG Recife</span></div>
+            <div><b>Web na prática</b><span>Projetos reais, publicados</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SOBRE -->
+      <section id="sobre">
+        <div class="sec-head" data-reveal>
+          <div class="kicker">// sobre</div>
+          <h2>Quem eu sou</h2>
+        </div>
+        <div class="about-grid" data-reveal-group>
+          <div class="panel" data-reveal="left">
+            <h3>Na faculdade</h3>
+            <p>Curso Análise e Desenvolvimento de Sistemas na UEPB e estou no semestre 2026.2. No momento, meu foco de estudo é Estruturas de Dados — listas, pilhas, filas, árvores e o que mais a disciplina trouxer.</p>
+            <p>Também participo da comunidade: estive no DevFest Recife 2026, organizado pelo GDG Recife, acompanhando de perto o que a área está discutindo.</p>
+          </div>
+          <div class="panel" data-reveal="right">
+            <h3>Fora da sala de aula</h3>
+            <p>Construo projetos web e publico tudo no GitHub — já são 21 repositórios públicos desde 2022. Meus projetos mais recentes resolvem problemas concretos: a operação de uma lanchonete e um tema de debate da própria faculdade.</p>
+            <p>Estou em busca da primeira oportunidade como estagiário ou desenvolvedor júnior, na Paraíba ou em trabalho remoto.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROJETOS -->
+      <section id="projetos">
+        <div class="sec-head" data-reveal>
+          <div class="kicker">// projetos</div>
+          <h2>Projetos em destaque</h2>
+          <p>Três projetos publicados. Dois deles nasceram juntos e se completam — um explica um tema, o outro deixa você vivê-lo.</p>
+        </div>
+
+        <!-- DUO CONECTADO -->
+        <div class="duo" data-reveal="zoom">
+          <div class="duo-head">
+            <h3>Um tema, dois projetos</h3>
+            <span class="link-badge">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+              Os repositórios se interligam
+            </span>
+          </div>
+          <p class="duo-sub">O <strong>Projeto Integrador</strong> e a <strong>Roleta de Skins</strong> tratam do mesmo assunto — loot boxes em jogos digitais — de lados opostos: a pesquisa e o debate de um lado, a simulação jogável do outro.</p>
+
+          <div class="duo-grid">
+            <article class="proj teoria" data-reveal="left">
+              <div class="role">A teoria · Projeto acadêmico UEPB</div>
+              <h4>Projeto Integrador — Loot Boxes em Debate</h4>
+              <p>Site educativo criado por estudantes de ADS da UEPB para explicar, comparar e discutir o funcionamento das loot boxes em jogos digitais — e a relação delas com jogos de azar.</p>
+              <ul>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> O que são loot boxes, como funcionam e onde aparecem</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Comparação direta: loot boxes × jogos de azar</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Notícias, legislação e linha do tempo da regulamentação</li>
+              </ul>
+              <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Pesquisa</span><span>UEPB</span></div>
+              <div class="proj-links">
+                <a class="live" href="https://loot-boxes-debate.vercel.app" target="_blank" rel="noopener"><span class="roll"><span class="roll-track"><span class="roll-line">Ver site no ar</span><span class="roll-line" aria-hidden="true">Ver site no ar</span></span></span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+                <a href="https://github.com/Twenzy15/projeto-integrador" target="_blank" rel="noopener"><span class="roll"><span class="roll-track"><span class="roll-line">Código no GitHub</span><span class="roll-line" aria-hidden="true">Código no GitHub</span></span></span></a>
+              </div>
+            </article>
+
+            <div class="connector" aria-hidden="true">
+              <div class="wire">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>
+              </div>
+            </div>
+
+            <article class="proj pratica" data-reveal="right">
+              <div class="role">A prática · Simulador interativo</div>
+              <h4>Roleta de Skins</h4>
+              <p>O outro lado do debate, em forma de jogo: um simulador onde você abre caixas e recebe skins inventadas no estilo CS2 — exatamente a mecânica que o Projeto Integrador analisa.</p>
+              <ul>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Caixas para abrir, com recompensa aleatória</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Inventário próprio para guardar as skins ganhas</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Venda de itens para juntar saldo e abrir mais caixas</li>
+              </ul>
+              <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Simulador</span><span>CS2</span></div>
+              <div class="proj-links">
+                <a class="live" href="https://roleta-de-skins.vercel.app" target="_blank" rel="noopener"><span class="roll"><span class="roll-track"><span class="roll-line">Jogar no ar</span><span class="roll-line" aria-hidden="true">Jogar no ar</span></span></span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+                <a href="https://github.com/Twenzy15/roleta_de_skins" target="_blank" rel="noopener"><span class="roll"><span class="roll-track"><span class="roll-line">Código no GitHub</span><span class="roll-line" aria-hidden="true">Código no GitHub</span></span></span></a>
+              </div>
+            </article>
+          </div>
+
+          <p class="duo-foot"><b>Como eles se conectam:</b> o Projeto Integrador pergunta se loot boxes são entretenimento ou jogo de azar. A Roleta de Skins é a experiência prática dessa pergunta — você sente a expectativa da recompensa aleatória que o site acadêmico descreve e discute.</p>
+        </div>
+
+        <!-- RAFA LANCHES -->
+        <div class="solo" data-reveal>
+          <article class="proj">
+            <div class="solo-grid">
+              <div>
+                <div class="role">Projeto real · Negócio local</div>
+                <h4 style="font-family:'Bricolage Grotesque',sans-serif;font-size:1.6rem;margin:8px 0 10px">Rafa Lanches — Rafa Pastéis</h4>
+                <p style="color:var(--ink-2)">Site e sistema de gestão para uma lanchonete de verdade. Não é só um cardápio bonito: por trás, ele organiza o dia a dia do negócio — do pedido que entra ao controle do dinheiro no fim do dia.</p>
+                <div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Gestão</span><span>Vercel</span></div>
+                <div class="proj-links" style="margin-top:16px">
+                  <a class="live" href="https://rafa-pasteis.vercel.app" target="_blank" rel="noopener"><span class="roll"><span class="roll-track"><span class="roll-line">Ver site no ar</span><span class="roll-line" aria-hidden="true">Ver site no ar</span></span></span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+                  <a href="https://github.com/Twenzy15/rafa-pasteis" target="_blank" rel="noopener"><span class="roll"><span class="roll-track"><span class="roll-line">Código no GitHub</span><span class="roll-line" aria-hidden="true">Código no GitHub</span></span></span></a>
+                </div>
+              </div>
+              <ul class="feat-list">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Cardápio digital da lanchonete</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Pedidos em andamento e finalizados</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Controle de estoque disponível</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Vendas e total do dia</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Pagamento via Pix</li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg> Histórico e controle financeiro com relatórios por período</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- HABILIDADES -->
+      <section id="habilidades">
+        <div class="sec-head" data-reveal>
+          <div class="kicker">// habilidades</div>
+          <h2>O que eu uso e estudo</h2>
+          <p>O que aparece nos projetos publicados — e o que estou aprofundando agora na faculdade.</p>
+        </div>
+        <div class="skills" data-reveal-group>
+          <div class="skill" data-reveal>
+            <div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></svg></div>
+            <h3>HTML, CSS e JavaScript</h3>
+            <p>Base dos três projetos em destaque: páginas completas, com lógica de pedidos, inventário, saldo e interação — tudo no navegador.</p>
+          </div>
+          <div class="skill" data-reveal>
+            <div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg></div>
+            <h3>Estruturas de Dados</h3>
+            <p>Disciplina atual do semestre 2026.2 na UEPB: o estudo de como organizar e manipular dados de forma eficiente.</p>
+          </div>
+          <div class="skill" data-reveal>
+            <div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="8" r="3"/><path d="M6 9v6"/><path d="M18 11a9 9 0 0 1-9 9"/></svg></div>
+            <h3>Git e GitHub</h3>
+            <p>Versionamento de tudo que construo: 21 repositórios públicos no perfil Twenzy15, ativo desde 2022.</p>
+          </div>
+          <div class="skill" data-reveal>
+            <div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2Z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></div>
+            <h3>Publicação na Vercel</h3>
+            <p>Os três projetos em destaque estão publicados e acessíveis: rafa-pasteis, loot-boxes-debate e roleta-de-skins.</p>
+          </div>
+          <div class="skill" data-reveal>
+            <div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+            <h3>Pesquisa e escrita técnica</h3>
+            <p>No Projeto Integrador: levantamento sobre loot boxes, comparação com jogos de azar e acompanhamento de legislação.</p>
+          </div>
+          <div class="skill" data-reveal>
+            <div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+            <h3>Comunidade</h3>
+            <p>Participação no DevFest Recife 2026 (GDG Recife) e projetos acadêmicos feitos em grupo na UEPB.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TRAJETÓRIA -->
+      <section id="trajetoria">
+        <div class="sec-head" data-reveal>
+          <div class="kicker">// trajetória</div>
+          <h2>Minha trajetória até aqui</h2>
+        </div>
+        <div class="timeline" data-reveal-group>
+          <div class="t-item" data-reveal>
+            <div class="t-when">2022</div>
+            <div>
+              <h3>Primeiros passos no GitHub</h3>
+              <p>Crio minha conta no GitHub (Twenzy15) e começo a publicar código. Hoje são 21 repositórios públicos.</p>
+            </div>
+          </div>
+          <div class="t-item" data-reveal>
+            <div class="t-when">UEPB · ADS</div>
+            <div>
+              <h3>Graduação em Análise e Desenvolvimento de Sistemas</h3>
+              <p>Curso ADS na Universidade Estadual da Paraíba (UEPB). É da faculdade que nasce o Projeto Integrador sobre loot boxes — e a Roleta de Skins, sua versão jogável.</p>
+            </div>
+          </div>
+          <div class="t-item" data-reveal>
+            <div class="t-when">2026</div>
+            <div>
+              <h3>Projetos no ar e DevFest Recife</h3>
+              <p>Publico na Vercel o Rafa Lanches, o Projeto Integrador e a Roleta de Skins. Participo do DevFest Recife 2026, organizado pelo GDG Recife.</p>
+            </div>
+          </div>
+          <div class="t-item" data-reveal>
+            <div class="t-when">2026.2 · agora</div>
+            <div>
+              <h3>Estruturas de Dados e busca por estágio</h3>
+              <p>No semestre atual, foco em Estruturas de Dados. Em paralelo, busco minha primeira oportunidade como estagiário ou desenvolvedor júnior — na Paraíba ou remoto.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CONTATO -->
+      <div class="contact" id="contato" data-reveal="zoom">
+        <h2>Procurando um estagiário que já entrega projeto no ar?</h2>
+        <p>Estou disponível para estágio e vagas júnior em tecnologia, na Paraíba ou remoto. Me chama no LinkedIn ou dá uma olhada no código no GitHub.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="https://www.linkedin.com/in/ian-enilson-2a1604384/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg>
+            <span class="roll"><span class="roll-track"><span class="roll-line">Chamar no LinkedIn</span><span class="roll-line" aria-hidden="true">Chamar no LinkedIn</span></span></span>
+          </a>
+          <a class="btn btn-ghost" href="https://github.com/Twenzy15" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+            <span class="roll"><span class="roll-track"><span class="roll-line">Ver o GitHub</span><span class="roll-line" aria-hidden="true">Ver o GitHub</span></span></span>
+          </a>
+        </div>
+      </div>
+
+      <footer>
+        <span>Ian Enison dos Santos Silva — ADS · UEPB</span>
+        <span>GitHub: Twenzy15 · Paraíba, Brasil</span>
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var items = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+
+        // Atraso em cascata: itens do mesmo grupo surgem um depois do outro
+        document.querySelectorAll('[data-reveal-group]').forEach(function (group) {
+          group.querySelectorAll('[data-reveal]').forEach(function (el, i) {
+            el.style.setProperty('--reveal-delay', Math.min(i, 6) * 90 + 'ms');
+          });
+        });
+        // Hero: cascata própria, na ordem em que aparece
+        document.querySelectorAll('.hero [data-reveal]').forEach(function (el, i) {
+          el.style.setProperty('--reveal-delay', (i * 110) + 'ms');
+        });
+
+        if (reduce || !('IntersectionObserver' in window)) {
+          items.forEach(function (el) { el.classList.add('is-visible'); });
+        } else {
+          // Revelação reversível: entra ao aparecer na tela e some de novo
+          // ao sair — rolando pra cima, o conteúdo volta a ficar escondido
+          // e reaparece quando você desce de novo.
+          var io = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+              } else {
+                entry.target.classList.remove('is-visible');
+              }
+            });
+          }, { threshold: 0.12, rootMargin: '-6% 0px -6% 0px' });
+          items.forEach(function (el) { io.observe(el); });
+        }
+
+        // Barra de progresso da leitura, no topo
+        var bar = document.getElementById('scrollProgress');
+        if (bar && !reduce) {
+          var ticking = false;
+          function update() {
+            var max = document.documentElement.scrollHeight - window.innerHeight;
+            var p = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
+            bar.style.transform = 'scaleX(' + p + ')';
+            ticking = false;
+          }
+          window.addEventListener('scroll', function () {
+            if (!ticking) { ticking = true; requestAnimationFrame(update); }
+          }, { passive: true });
+          window.addEventListener('resize', update);
+          update();
+        } else if (bar) {
+          bar.style.display = 'none';
+        }
+      })();
+    </script>
+    <script>
+      (function () {
+        // Tilt 3D + brilho nos cards de projeto, nos painéis do Sobre
+        // ("Quem eu sou") e nos cards de Habilidades ("O que eu uso e estudo").
+        // Só no desktop com mouse: em telas de toque / celular (hover: none
+        // ou pointer: coarse) o efeito nem é ligado, e quem prefere menos
+        // movimento também fica de fora.
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        if (reduce || !finePointer) return;
+
+        var MAX_TILT = 6; // graus — leve, só pra dar profundidade
+        var cards = document.querySelectorAll('.proj, .about-grid .panel, .skill');
+
+        cards.forEach(function (card) {
+          var raf = null;
+          var lastX = 0, lastY = 0;
+          var resetTimer = null;
+
+          function apply() {
+            raf = null;
+            var rect = card.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            var px = (lastX - rect.left) / rect.width;   // 0..1
+            var py = (lastY - rect.top) / rect.height;   // 0..1
+            card.style.setProperty('--mx', (px * 100) + '%');
+            card.style.setProperty('--my', (py * 100) + '%');
+            var rotateY = (px - 0.5) * MAX_TILT * 2;
+            var rotateX = (0.5 - py) * MAX_TILT * 2;
+            card.style.transform =
+              'perspective(1100px) rotateX(' + rotateX.toFixed(2) + 'deg)' +
+              ' rotateY(' + rotateY.toFixed(2) + 'deg) translateY(-2px)';
+          }
+
+          card.addEventListener('mouseenter', function () {
+            // Não briga com a animação de surgimento do scroll:
+            // só inclina depois que o card já apareceu por completo.
+            if (card.hasAttribute('data-reveal') && !card.classList.contains('is-visible')) return;
+            if (resetTimer) { clearTimeout(resetTimer); resetTimer = null; }
+            card.classList.add('is-tilting');
+            // Transição curta pra o tilt acompanhar o mouse sem atraso;
+            // sobrescreve a transição longa do reveal enquanto inclina.
+            card.style.transition = 'transform .18s ease-out, box-shadow .35s ease, border-color .35s ease';
+          });
+
+          card.addEventListener('mousemove', function (e) {
+            if (!card.classList.contains('is-tilting')) return;
+            lastX = e.clientX; lastY = e.clientY;
+            if (!raf) raf = requestAnimationFrame(apply);
+          });
+
+          card.addEventListener('mouseleave', function () {
+            if (raf) { cancelAnimationFrame(raf); raf = null; }
+            card.classList.remove('is-tilting');
+            // Volta suave pra posição reta
+            card.style.transition = 'transform .6s cubic-bezier(.22,1,.36,1), box-shadow .35s ease, border-color .35s ease';
+            card.style.transform = '';
+            // Limpa a transição inline pra não interferir no reveal depois
+            resetTimer = setTimeout(function () {
+              card.style.transition = '';
+              resetTimer = null;
+            }, 650);
+          });
+        });
+      })();
+    </script>
+
+    <script>
+      (function () {
+        // Bolinha que acompanha o cursor, inspirada na referência:
+        // círculo branco com mix-blend-mode: difference que NÃO fica em
+        // cima do cursor — ela anda um pouco atrás e deslocada dele
+        // (offset fixo + interpolação mais lenta = rastro suave, como no
+        // site modelo). Cresce sobre links e botões — invertendo o que
+        // está por baixo — e NÃO cresce sobre imagens e cards.
+        // O crescimento é feito mudando width/height de verdade, e não
+        // com transform: scale(): escalar amplia o bitmap já rasterizado
+        // do elemento de 12px e a borda perde nitidez; com o tamanho real
+        // o navegador redesenha o círculo nítido em qualquer diâmetro.
+        // O cursor nativo continua visível o tempo todo: a bolinha apenas
+        // o acompanha. Só liga com mouse fino e sem reduced-motion;
+        // no touch ela nem é criada.
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        if (reduce || !finePointer) return;
+
+        var dot = document.getElementById('cursorDot');
+        if (!dot) return;
+        document.documentElement.classList.add('has-custom-cursor');
+
+        var BASE = 12;        // diâmetro base da bolinha (px)
+        var BIG = 56;         // sobre botões grandes (.btn, .gh-link)
+        var SMALL = 38;       // sobre links menores (menu, links dos projetos)
+        var OFF_X = 18;       // deslocamento em relação ao cursor: a bolinha
+        var OFF_Y = -22;      // fica acima e à direita dele, não em cima
+        var mx = window.innerWidth / 2, my = window.innerHeight / 2;
+        var x = mx + OFF_X, y = my + OFF_Y;
+        var targetSize = BASE, curSize = BASE;
+        var shown = false;
+
+        window.addEventListener('mousemove', function (e) {
+          mx = e.clientX; my = e.clientY;
+          if (!shown) { shown = true; x = mx + OFF_X; y = my + OFF_Y; dot.style.opacity = '1'; }
+          var t = e.target;
+          var link = (t && t.closest) ? t.closest('a, button, [role="button"], summary') : null;
+          if (link) {
+            targetSize = (link.classList.contains('btn') || link.classList.contains('gh-link'))
+              ? BIG : SMALL;
+          } else {
+            targetSize = BASE;
+          }
+        }, { passive: true });
+
+        document.addEventListener('mouseleave', function () {
+          shown = false; dot.style.opacity = '0';
+        });
+
+        (function loop() {
+          // Interpolação mais lenta que antes (0.18 -> 0.11): junto com o
+          // offset, a bolinha persegue o cursor com um rastro visível.
+          x += (mx + OFF_X - x) * 0.11;
+          y += (my + OFF_Y - y) * 0.11;
+          curSize += (targetSize - curSize) * 0.16;
+          var s = curSize.toFixed(1) + 'px';
+          dot.style.width = s;
+          dot.style.height = s;
+          dot.style.transform =
+            'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)' +
+            ' translate(-50%,-50%)';
+          requestAnimationFrame(loop);
+        })();
+      })();
+    </script>
+  </body>
+</html>
