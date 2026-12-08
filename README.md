@@ -4,7 +4,7 @@ Portfólio pessoal de Ian Enison dos Santos Silva, estudante de Análise e
 Desenvolvimento de Sistemas na UEPB, em busca de estágio ou vaga júnior em
 tecnologia na Paraíba ou remota.
 
-- **Site:** abra o arquivo `index.html` neste repositório
+- **Site:** https://myportfolio-ian.vercel.app/
 - **LinkedIn:** https://www.linkedin.com/in/ian-enilson-2a1604384/
 - **GitHub:** https://github.com/Twenzy15
 
@@ -52,5 +52,6 @@ debate as loot boxes na teoria e o segundo demonstra a mecânica na prática.
 
 ## Como ver
 
-Abra o arquivo `index.html` no navegador, ou ative o GitHub Pages nas
-configurações do repositório para publicar o site.
+O site está publicado em https://myportfolio-ian.vercel.app/. Também é
+possível abrir o arquivo `index.html` neste repositório diretamente no
+navegador.
