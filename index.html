@@ -173,7 +173,42 @@
       /* O crachá agora pendura na coluna da direita do hero (no lugar do
          antigo card do GitHub), então o topo não precisa mais do respiro
          gigante que ele ocupava quando ficava centralizado. */
-      .hero{padding:52px 0 8px;position:relative}
+      .hero{padding:52px 0 8px;position:relative;isolation:isolate}
+      /* Fundo do hero: limpo e liso, na cor do tema — sem manchas
+         de cor, sem brilho e sem degradê. Só a grade de pontos
+         permanece, se deslocando seguindo o cursor (variáveis
+         --hx/--hy, -1..1, atualizadas pelo JS com interpolação
+         suave). Fica atrás de tudo (z-index:0), sem capturar
+         cliques, e o conteúdo do hero sobe pra z-index:1 — o
+         crachá (z-index:30) e a bolinha do cursor não são
+         afetados. Sem JS, sem mouse fino ou com reduced-motion,
+         as variáveis ficam em 0 e os pontos ficam parados. A
+         camada é full-bleed: ela cobre a largura inteira da
+         janela (50vw pra cada lado do centro), e não só a coluna
+         central de 1120px. Quem posiciona os pontos é a camada
+         interna (.hero-bg-in), que tem exatamente a caixa do
+         hero (largura da coluna menos os respiros laterais de
+         20px). */
+      .hero-bg{
+        position:absolute;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);
+        overflow:hidden;pointer-events:none;z-index:0;
+      }
+      .hero-bg-in{
+        position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);
+        width:min(1080px,calc(100% - 40px));
+      }
+      .hero-dots{
+        position:absolute;inset:-30px;
+        background-image:radial-gradient(color-mix(in srgb, var(--ink) 13%, transparent) 1.2px, transparent 1.3px);
+        background-size:26px 26px;
+        opacity:.35;
+        -webkit-mask-image:radial-gradient(ellipse 90% 70% at 30% 20%, #000 0%, transparent 75%);
+        mask-image:radial-gradient(ellipse 90% 70% at 30% 20%, #000 0%, transparent 75%);
+        transform:translate(calc(var(--hx,0)*-16px),calc(var(--hy,0)*-12px + var(--psy,0px)));
+        will-change:transform;
+      }
+      .hero-grid{position:relative;z-index:1}
+      .strip{position:relative;z-index:1}
       .hero-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:36px;align-items:start}
       @media (max-width:860px){ .hero-grid{grid-template-columns:1fr} .hero{padding-top:36px} }
       .avail{
@@ -219,6 +254,60 @@
       .hero-facts{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:30px;color:var(--ink-3);font-size:.92rem;font-weight:600}
       .hero-facts span{display:inline-flex;align-items:center;gap:7px}
       .hero-facts svg{width:16px;height:16px;color:var(--accent)}
+
+      /* ---------- relógio local (Campina Grande, PB) ---------- */
+      .hero-clock{
+        display:inline-flex;align-items:center;gap:8px;margin-top:16px;
+        background:var(--surface);border:1px solid var(--line);border-radius:999px;
+        padding:7px 14px 7px 11px;font-size:.88rem;font-weight:600;color:var(--ink-2);
+      }
+      .hero-clock svg{width:16px;height:16px;color:var(--accent);flex:none}
+      .hero-clock .clock-time{font-family:"JetBrains Mono",monospace;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+      .hero-clock .clock-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+      @media (prefers-reduced-motion: no-preference){
+        .hero-clock .clock-dot{animation:pulse 2.2s ease-in-out infinite}
+      }
+
+      /* ---------- terminal animado do hero ---------- */
+      /* Janelinha de terminal escura (cores fixas, como o crachá: um
+         terminal não muda com o tema da página) que digita comandos
+         sobre o Ian em loop — ver o script no fim do body. Com
+         reduced-motion o JS mostra todas as linhas de uma vez, sem
+         digitar, e o cursor fica parado. */
+      .terminal{
+        position:relative;z-index:0;margin-top:38px;
+        background:#0c1417;color:#d7e5e0;border-radius:16px;overflow:hidden;
+        box-shadow:0 22px 44px rgba(10,18,20,.28);
+        border:1px solid rgba(255,255,255,.06);
+        font-family:"JetBrains Mono",ui-monospace,monospace;
+      }
+      .term-head{
+        display:flex;align-items:center;gap:7px;
+        padding:11px 14px;background:#131e22;border-bottom:1px solid rgba(255,255,255,.07);
+      }
+      .term-head i{width:11px;height:11px;border-radius:50%;flex:none}
+      .term-head i:nth-child(1){background:#e0655a}
+      .term-head i:nth-child(2){background:#e8b34b}
+      .term-head i:nth-child(3){background:#2fbf9f}
+      .term-head .term-title{margin-left:8px;font-size:.76rem;font-weight:600;color:#8fa6ad;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      .term-body{
+        padding:18px 20px 20px;font-size:.92rem;line-height:1.85;
+        /* Altura do conteúdo completo (9 linhas: 4 comandos, 4
+           saídas e o prompt final vazio): o terminal não cresce
+           nem encolhe enquanto digita e recomeça o loop. */
+        min-height:284px;overflow-x:auto;
+      }
+      @media (max-width:560px){ .term-body{font-size:.8rem;padding:15px 14px 17px;min-height:272px} }
+      .term-line{white-space:pre-wrap;word-break:break-word}
+      .term-line .prompt{color:#2fbf9f;font-weight:600}
+      .term-line .out{color:#a9c0b8}
+      .term-cursor{
+        display:inline-block;width:8px;height:1.05em;margin-left:2px;
+        background:#2fbf9f;vertical-align:-.18em;border-radius:1px;
+      }
+      @media (prefers-reduced-motion: no-preference){
+        .term-cursor{animation:type-blink 1.05s step-end infinite}
+      }
 
       /* ---------- crachá pendurado (ideia adaptada da referência) ---------- */
       /* No desktop o crachá sai do fluxo e fica pendurado do topo do hero,
@@ -486,6 +575,39 @@
       .proj-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
       .proj-num{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:2rem;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--ink-3);opacity:.75;flex:none;padding-top:2px}
 
+      /* ---------- parallax + texto gigante de fundo ---------- */
+      /* Cada seção ganha uma palavra gigante atrás do conteúdo
+         (marca d'água), dentro de uma camada recortada (.bg-word-clip)
+         que cobre a seção inteira sem capturar cliques e sem vazar
+         pra fora — nada rola de lado por causa dela. A seção vira
+         contexto de empilhamento próprio (isolation) e a camada fica
+         com z-index negativo: pinta acima do fundo da seção e abaixo
+         de todo o conteúdo, sem tocar no layout. O deslize horizontal
+         da palavra e o parallax dos prints são aplicados pelo script
+         de parallax no fim do body, só com mouse fino e sem
+         reduced-motion — sem ele, a palavra fica parada e os prints
+         ficam exatamente como sempre foram. */
+      section,.contact{position:relative;isolation:isolate}
+      .bg-word-clip{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
+      .bg-word{
+        position:absolute;top:8px;white-space:nowrap;text-transform:uppercase;
+        font-family:"Bricolage Grotesque",sans-serif;font-weight:800;line-height:.85;letter-spacing:.01em;
+        font-size:clamp(3.8rem,15vw,10.5rem);
+        color:color-mix(in srgb, var(--ink) 6.5%, transparent);
+      }
+      .bg-word--l{left:-.04em}
+      .bg-word--r{right:-.04em}
+      .contact .bg-word{color:color-mix(in srgb, var(--dark-panel-ink) 7%, transparent)}
+      /* No hero a palavra mora na camada de fundo que já existe
+         (.hero-bg, recortada e atrás do conteúdo): "IAN" atrás do
+         título, maior que as das seções. */
+      .bg-word--hero{top:56px;left:-8px;font-size:clamp(6rem,19vw,14rem)}
+      html.plx .bg-word{will-change:transform}
+      /* Prints dos projetos com parallax: a imagem nasce ampliada
+         (scale 1.16) pra poder deslizar na vertical dentro da moldura
+         sem abrir buraco nas bordas; o deslize em si vem do script. */
+      html.plx .proj-shot img{transform:scale(1.16);will-change:transform}
+
       /* ---------- fora do código ---------- */
       .offcode{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:clamp(24px,4vw,36px);box-shadow:var(--shadow)}
       .offcode-feature{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;padding-bottom:20px;border-bottom:1px solid var(--line)}
@@ -501,12 +623,31 @@
       .offcode-row p b{color:var(--ink);font-weight:600}
 
       /* ---------- timeline vertical numerada por ano ---------- */
-      .timeline{position:relative;margin-left:8px;padding-left:34px}
+      /* Linha da trajetória que se desenha: sobre o trilho base
+         (::before, na cor das bordas) vai uma segunda linha na cor
+         de destaque (::after) cuja altura é a variável --tl-p
+         (0..1), atualizada pelo script no fim do body conforme a
+         rolagem desce pela seção. Cada ponto/ano começa apagado
+         (só quando o script liga .tl-anim) e acende (.is-lit)
+         quando a linha que cresce chega nele. Sem JS, os pontos e
+         anos ficam acesos como sempre foram; com reduced-motion, o
+         script marca tudo aceso e a linha inteira de uma vez. */
+      .timeline{position:relative;margin-left:8px;padding-left:34px;--tl-p:0}
       .timeline::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:2px;background:var(--line)}
+      .timeline::after{content:"";position:absolute;left:0;top:10px;bottom:10px;width:2px;border-radius:2px;background:var(--accent);transform-origin:50% 0;transform:scaleY(var(--tl-p,0))}
       .t-item{position:relative;padding:0 0 34px}
       .t-item:last-child{padding-bottom:4px}
-      .t-item::before{content:"";position:absolute;left:-41px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:3px solid var(--bg);box-shadow:0 0 0 2px var(--line)}
-      .t-year{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(1.7rem,3.4vw,2.3rem);line-height:1;color:var(--accent)}
+      .t-item::before{content:"";position:absolute;left:-41px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--accent);border:3px solid var(--bg);box-shadow:0 0 0 2px var(--line);transition:background .45s ease,box-shadow .45s ease}
+      .timeline.tl-anim .t-item::before{background:var(--surface);box-shadow:0 0 0 2px var(--line)}
+      .timeline.tl-anim .t-item.is-lit::before{background:var(--accent);box-shadow:0 0 0 2px color-mix(in srgb, var(--accent) 55%, transparent),0 0 14px color-mix(in srgb, var(--accent) 55%, transparent)}
+      .t-year{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:clamp(1.7rem,3.4vw,2.3rem);line-height:1;color:var(--accent);transition:color .45s ease,opacity .45s ease}
+      .timeline.tl-anim .t-year{color:var(--ink-3);opacity:.6}
+      .timeline.tl-anim .t-item.is-lit .t-year{color:var(--accent);opacity:1}
+      @media (prefers-reduced-motion: reduce){
+        .timeline::after{transform:scaleY(1)}
+        .timeline.tl-anim .t-item::before{background:var(--accent);box-shadow:0 0 0 2px var(--line)}
+        .timeline.tl-anim .t-year{color:var(--accent);opacity:1}
+      }
       .t-item h3{font-size:1.18rem;margin:8px 0 5px}
       .t-item p{color:var(--ink-2);max-width:42rem}
 
@@ -599,9 +740,9 @@
          2026) do Spotify; as músicas completas ficam no embed do
          Spotify, na seção da playlist. A barra começa escondida e só
          aparece quando a pessoa chega na seção #playlist (o JS liga a
-         classe .is-visible); depois disso fica visível pra sempre,
-         pra os controles continuarem acessíveis enquanto a música
-         toca. Usa as variáveis de tema da página, então acompanha o
+         classe .is-visible); depois de desbloqueada, ela some ao
+         rolar pra cima e volta ao rolar pra baixo (.is-scroll-hidden).
+         Usa as variáveis de tema da página, então acompanha o
          claro e o escuro (do sistema ou do botão de tema). O
          --bottom-padding do body (ligado pela classe .mp-on, junto
          com a barra) reserva o espaço dela pra nenhum conteúdo ficar
@@ -629,6 +770,15 @@
         transform:translateY(0);
         visibility:visible;
         transition:transform .45s ease, visibility 0s;
+      }
+      /* Escondida pela rolagem pra cima (depois de já ter sido
+         desbloqueada na seção da playlist): desce pra fora da tela
+         igual ao estado inicial; rolar pra baixo traz de volta.
+         Parado, nenhum dos dois estados muda — ver o JS do player. */
+      .music-player.is-scroll-hidden{
+        transform:translateY(110%);
+        visibility:hidden;
+        transition:transform .45s ease, visibility 0s linear .45s;
       }
       @media (prefers-reduced-motion: reduce){
         .music-player{transition:none}
@@ -825,6 +975,31 @@
         [data-reveal]{opacity:1!important;transform:none!important}
       }
 
+      /* ---------- títulos palavra por palavra ---------- */
+      /* Os títulos das seções (h2 dentro de .sec-head e o h2 do
+         painel de contato) são divididos em palavras pelo script no
+         fim do body: cada palavra é um .w-word que entra com fade,
+         deslize curto e um toque de desfoque, com atraso em cascata
+         pela ordem (--wi). A classe .w-in no título liga a entrada
+         quando ele aparece na tela (e sai quando ele some, igual ao
+         reveal reversível das seções). Isso convive com o reveal do
+         contêiner (.sec-head / .contact, com data-reveal): o blur
+         grande ao descer continua no contêiner, e rolando pra cima
+         (.scroll-up no <html>) as palavras também ficam sempre
+         nítidas, sem desfoque. Com reduced-motion nada disso vale:
+         o script nem divide os títulos e eles aparecem direto. */
+      @media (prefers-reduced-motion: no-preference){
+        .w-title .w-word{
+          display:inline-block;opacity:0;transform:translateY(14px);filter:blur(5px);
+          transition:opacity .55s ease,transform .55s cubic-bezier(.22,1,.36,1),filter .55s ease;
+          transition-delay:calc(var(--wi,0)*115ms);
+          will-change:opacity,transform,filter;
+        }
+        .w-title.w-in .w-word{opacity:1;transform:none;filter:blur(0)}
+        .js-reveal.scroll-up .w-title .w-word{filter:none}
+        .js-reveal.scroll-up .w-title.w-in .w-word{filter:none}
+      }
+
       /* ---------- grão sutil sobre a página toda (inspirado na referência) ---------- */
       .grain{
         position:fixed;inset:0;z-index:80;pointer-events:none;opacity:.038;
@@ -930,7 +1105,8 @@
     <main class="wrap" id="topo">
 
       <!-- HERO -->
-      <div class="hero">
+      <div class="hero" id="hero">
+        <div class="hero-bg" aria-hidden="true"><div class="hero-bg-in"><div class="hero-dots"></div></div><span class="bg-word bg-word--hero" data-dir="1">IAN</span></div>
         <div class="hero-grid">
           <div data-reveal-group>
             <span class="avail" data-reveal><i></i><span data-i18n="avail">Buscando estágio em tecnologia — Paraíba ou remoto</span></span>
@@ -957,6 +1133,9 @@
               <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span data-i18n="factLocation">Paraíba · aberto a remoto</span></span>
               <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span data-i18n="factSemester">Semestre 2026.2</span></span>
             </div>
+            <div data-reveal>
+              <span class="hero-clock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg><span>Campina Grande, PB</span><span class="clock-dot" aria-hidden="true"></span><span class="clock-time" id="localClock" aria-label="Hora local em Campina Grande">--:--:--</span></span>
+            </div>
           </div>
 
           <aside class="hero-side" aria-label="Crachá de Ian Enilson — clicar abre o perfil no GitHub" data-i18n-aria="badgeAria">
@@ -979,6 +1158,23 @@
           </aside>
         </div>
 
+        <!-- Terminal animado: digita comandos sobre o Ian em loop
+             (o JS no fim do body anima; com reduced-motion, ou sem
+             JS, todas as linhas abaixo já aparecem de uma vez). -->
+        <div class="terminal" data-reveal role="img" aria-label="Terminal: whoami responde ian; cat sobre-mim.txt responde estudante de ADS na UEPB; ls projetos lista rafa-pasteis, projeto-integrador e roleta-de-skins; buscar-estagio responde buscando oportunidades" data-i18n-aria="termAria">
+          <div class="term-head" aria-hidden="true"><i></i><i></i><i></i><span class="term-title">ian@uepb: ~/portfolio</span></div>
+          <div class="term-body" id="termBody" aria-hidden="true">
+            <div class="term-line"><span class="prompt">$ </span>whoami</div>
+            <div class="term-line"><span class="out">ian</span></div>
+            <div class="term-line"><span class="prompt">$ </span>cat sobre-mim.txt</div>
+            <div class="term-line"><span class="out">estudante de ADS na UEPB</span></div>
+            <div class="term-line"><span class="prompt">$ </span>ls projetos</div>
+            <div class="term-line"><span class="out">rafa-pasteis&nbsp;&nbsp;projeto-integrador&nbsp;&nbsp;roleta-de-skins</span></div>
+            <div class="term-line"><span class="prompt">$ </span>./buscar-estagio --paraiba --remoto</div>
+            <div class="term-line"><span class="out">buscando oportunidades...</span></div>
+          </div>
+        </div>
+
         <div class="strip" data-reveal aria-label="Destaques" data-i18n-aria="stripAria">
           <div class="strip-in">
             <div><b>UEPB — ADS</b><span data-i18n="strip1Sub">Graduação em andamento</span></div>
@@ -991,6 +1187,7 @@
 
       <!-- SOBRE -->
       <section id="sobre">
+        <div class="bg-word-clip" aria-hidden="true"><span class="bg-word bg-word--r" data-dir="-1" data-i18n="bgAbout">SOBRE</span></div>
         <div class="sec-head" data-reveal>
           <div class="kicker" data-i18n="aboutKicker">// sobre</div>
           <h2 data-i18n="aboutTitle">Quem eu sou</h2>
@@ -1011,6 +1208,7 @@
 
       <!-- PROJETOS -->
       <section id="projetos">
+        <div class="bg-word-clip" aria-hidden="true"><span class="bg-word bg-word--l" data-dir="1" data-i18n="bgProjects">PROJETOS</span></div>
         <div class="sec-head" data-reveal>
           <div class="kicker" data-i18n="projKicker">// projetos</div>
           <h2 data-i18n="projTitle">Projetos em destaque</h2>
@@ -1125,6 +1323,7 @@
 
       <!-- HABILIDADES -->
       <section id="habilidades">
+        <div class="bg-word-clip" aria-hidden="true"><span class="bg-word bg-word--r" data-dir="-1" data-i18n="bgSkills">HABILIDADES</span></div>
         <div class="sec-head" data-reveal>
           <div class="kicker" data-i18n="skillsKicker">// habilidades</div>
           <h2 data-i18n="skillsTitle">O que eu uso e estudo</h2>
@@ -1166,6 +1365,7 @@
 
       <!-- TRAJETÓRIA -->
       <section id="trajetoria">
+        <div class="bg-word-clip" aria-hidden="true"><span class="bg-word bg-word--l" data-dir="1" data-i18n="bgJourney">TRAJETÓRIA</span></div>
         <div class="sec-head" data-reveal>
           <div class="kicker" data-i18n="journeyKicker">// trajetória</div>
           <h2 data-i18n="journeyTitle">Minha trajetória até aqui</h2>
@@ -1191,6 +1391,7 @@
 
       <!-- FORA DO CÓDIGO -->
       <section id="fora-do-codigo">
+        <div class="bg-word-clip" aria-hidden="true"><span class="bg-word bg-word--r" data-dir="-1" data-i18n="bgOffcode">FORA DO CÓDIGO</span></div>
         <div class="sec-head" data-reveal>
           <div class="kicker" data-i18n="offcodeKicker">// fora do código</div>
           <h2 data-i18n="offcodeTitle">Fora do código</h2>
@@ -1221,6 +1422,7 @@
 
       <!-- PLAYLIST -->
       <section id="playlist">
+        <div class="bg-word-clip" aria-hidden="true"><span class="bg-word bg-word--l" data-dir="1" data-i18n="bgPlaylist">PLAYLIST</span></div>
         <div class="sec-head" data-reveal>
           <div class="kicker">// playlist</div>
           <h2 data-i18n="playlistTitle">Minhas músicas mais ouvidas 2026</h2>
@@ -1265,6 +1467,7 @@
 
       <!-- CONTATO -->
       <div class="contact" id="contato" data-reveal="zoom">
+        <div class="bg-word-clip" aria-hidden="true"><span class="bg-word bg-word--r" data-dir="-1" data-i18n="bgContact">CONTATO</span></div>
         <h2 data-i18n="contactTitle">Bora conversar?</h2>
         <div class="chat" role="img" aria-label="Conversa simulada: Ian convida para conversar sobre estágio e vagas júnior em tecnologia, na Paraíba ou remoto, com links de contato no fim: LinkedIn, GitHub, Instagram, e-mail e WhatsApp." data-i18n-aria="chatAria">
           <div class="chat-head">
@@ -1414,6 +1617,83 @@
         } else if (bar) {
           bar.style.display = 'none';
         }
+      })();
+    </script>
+    <script>
+      (function () {
+        // Parallax sutil das seções + texto gigante de fundo.
+        // Três camadas se movendo em velocidades diferentes conforme
+        // a rolagem: (1) as palavras gigantes atrás das seções
+        // deslizam na horizontal (a direção alterna de seção em
+        // seção, pelo data-dir) com um leve deslize vertical junto;
+        // (2) os prints dos projetos deslizam na vertical dentro da
+        // moldura — a imagem nasce ampliada (scale 1.16, ver o CSS
+        // html.plx) pra nunca abrir buraco nas bordas; (3) a grade
+        // de pontos do hero desce mais devagar que a página
+        // (variável --psy, somada ao deslocamento do mouse que o
+        // hero já tinha). Tudo via requestAnimationFrame, calculado
+        // só pro que está perto da tela, e sem tocar no reveal
+        // (blur ao descer, nítido ao subir) nem no layout.
+        // Desligado em telas de toque (só liga com mouse fino) e
+        // pra quem prefere menos movimento: nesses casos o script
+        // nem marca o html.plx, as palavras ficam paradas e os
+        // prints ficam exatamente como sempre foram.
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        if (reduce || !finePointer) return;
+        document.documentElement.classList.add('plx');
+
+        var words = [];
+        document.querySelectorAll('.bg-word-clip').forEach(function (clip) {
+          var w = clip.querySelector('.bg-word');
+          if (w && clip.parentElement) {
+            words.push({ el: w, host: clip.parentElement, dir: parseFloat(w.getAttribute('data-dir')) || 1 });
+          }
+        });
+        var hero = document.getElementById('hero');
+        var heroWord = document.querySelector('.bg-word--hero');
+        if (hero && heroWord) {
+          words.push({ el: heroWord, host: hero, dir: parseFloat(heroWord.getAttribute('data-dir')) || 1 });
+        }
+        var shots = Array.prototype.slice.call(document.querySelectorAll('.proj-shot img'));
+        var dots = document.querySelector('.hero-dots');
+
+        var ticking = false;
+        function update() {
+          ticking = false;
+          var vh = window.innerHeight;
+          var vc = vh / 2;
+          words.forEach(function (item) {
+            var r = item.host.getBoundingClientRect();
+            if (r.bottom < -80 || r.top > vh + 80) return;
+            var p = (r.top + r.height / 2 - vc) / vh;
+            if (p > 1.3) p = 1.3; else if (p < -1.3) p = -1.3;
+            var x = (p * 64 * item.dir).toFixed(1);
+            var y = (p * -16).toFixed(1);
+            item.el.style.transform = 'translate3d(' + x + 'px,' + y + 'px,0)';
+          });
+          shots.forEach(function (img) {
+            var r = img.getBoundingClientRect();
+            if (r.bottom < -40 || r.top > vh + 40 || !r.height) return;
+            var p = (r.top + r.height / 2 - vc) / vh;
+            if (p > 1) p = 1; else if (p < -1) p = -1;
+            var y = (p * r.height * 0.05).toFixed(1);
+            img.style.transform = 'translateY(' + y + 'px) scale(1.16)';
+          });
+          if (hero && dots) {
+            var hr = hero.getBoundingClientRect();
+            if (hr.bottom > 0) {
+              hero.style.setProperty('--psy', Math.min(110, Math.max(0, -hr.top) * 0.22).toFixed(1) + 'px');
+            }
+          }
+        }
+        function onScroll() {
+          if (!ticking) { ticking = true; requestAnimationFrame(update); }
+        }
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+        window.addEventListener('load', onScroll);
+        update();
       })();
     </script>
     <script>
@@ -2457,8 +2737,9 @@
     </script>
 
     <!-- Player de música fixo: aparece no rodapé da janela só quando
-         a pessoa chega na seção da playlist (e fica visível depois
-         disso), tocando as prévias oficiais de 30s das faixas da playlist
+         a pessoa chega na seção da playlist; depois de desbloqueado,
+         some ao rolar pra cima e volta ao rolar pra baixo. Toca as
+         prévias oficiais de 30s das faixas da playlist
          "Minhas músicas mais ouvidas 2026" (Your Top Songs 2026) do
          Spotify. É um elemento de áudio próprio, por isso play/pause,
          anterior/próxima, progresso e VOLUME funcionam de verdade —
@@ -2729,32 +3010,57 @@
         }
 
         // A barra só aparece quando a pessoa chega na seção da
-        // playlist; depois disso fica visível pra sempre, pra os
-        // controles continuarem acessíveis enquanto a música toca.
-        // Junto com a barra, o body ganha a classe .mp-on, que
-        // reserva o espaço dela no fim da página. A checagem é pela
-        // posição da seção: vale tanto pra quem rola devagar quanto
-        // pra quem pula direto pra um ponto depois da playlist.
+        // playlist (regra mantida: antes disso, nunca aparece, em
+        // nenhuma direção de rolagem). Depois de desbloqueada, ela
+        // segue a direção da rolagem: rolando pra CIMA ela some,
+        // rolando pra BAIXO ela volta — e parado ela mantém o
+        // último estado, porque nada muda sem mudança de direção.
+        // Junto com o desbloqueio, o body ganha a classe .mp-on,
+        // que reserva o espaço dela no fim da página (a reserva
+        // fica mesmo enquanto a barra está escondida pela rolagem,
+        // pra página não pular quando ela volta). A margem de 4px
+        // ignora tremidas sem trocar o estado à toa.
         var plSection = document.getElementById('playlist');
         var plShown = false;
+        var lastMpY = window.scrollY || window.pageYOffset || 0;
         function showPlayer() {
           player.classList.add('is-visible');
+          player.classList.remove('is-scroll-hidden');
           document.body.classList.add('mp-on');
+        }
+        function hidePlayer() {
+          player.classList.add('is-scroll-hidden');
         }
         function checkPlaylist() {
           if (plShown || !plSection) return;
           if (plSection.getBoundingClientRect().top < window.innerHeight) {
             plShown = true;
             showPlayer();
-            window.removeEventListener('scroll', checkPlaylist);
             window.removeEventListener('resize', checkPlaylist);
           }
         }
+        function onMpScroll() {
+          var y = window.scrollY || window.pageYOffset || 0;
+          if (!plShown) {
+            checkPlaylist();
+            lastMpY = y;
+            return;
+          }
+          if (y > lastMpY + 4) {
+            showPlayer();
+            lastMpY = y;
+          } else if (y < lastMpY - 4) {
+            hidePlayer();
+            lastMpY = y;
+          }
+          // parado (ou tremida menor que a margem): mantém o estado
+        }
         if (plSection) {
-          window.addEventListener('scroll', checkPlaylist, { passive: true });
+          window.addEventListener('scroll', onMpScroll, { passive: true });
           window.addEventListener('resize', checkPlaylist);
           checkPlaylist();
         } else {
+          plShown = true;
           showPlayer();
         }
 
@@ -2802,6 +3108,13 @@
           strip3Sub: { pt: "Participante — GDG Recife", en: "Attendee — GDG Recife" },
           strip4Title: { pt: "Web na prática", en: "The web in practice" },
           strip4Sub: { pt: "Projetos reais, publicados", en: "Real, published projects" },
+          bgAbout: { pt: "SOBRE", en: "ABOUT" },
+          bgProjects: { pt: "PROJETOS", en: "PROJECTS" },
+          bgSkills: { pt: "HABILIDADES", en: "SKILLS" },
+          bgJourney: { pt: "TRAJETÓRIA", en: "JOURNEY" },
+          bgOffcode: { pt: "FORA DO CÓDIGO", en: "BEYOND THE CODE" },
+          bgPlaylist: { pt: "PLAYLIST", en: "PLAYLIST" },
+          bgContact: { pt: "CONTATO", en: "CONTACT" },
           aboutKicker: { pt: "// sobre", en: "// about" },
           aboutTitle: { pt: "Quem eu sou", en: "Who I am" },
           aboutP1Title: { pt: "Na faculdade", en: "At university" },
@@ -2905,6 +3218,7 @@
           mpProgressAria: { pt: "Progresso da música", en: "Song progress" },
           mpPrevAria: { pt: "Música anterior", en: "Previous song" },
           mpNextAria: { pt: "Próxima música", en: "Next song" },
+          termAria: { pt: "Terminal: whoami responde ian; cat sobre-mim.txt responde estudante de ADS na UEPB; ls projetos lista rafa-pasteis, projeto-integrador e roleta-de-skins; buscar-estagio responde buscando oportunidades", en: "Terminal: whoami answers ian; cat about-me.txt answers ADS student at UEPB; ls projects lists rafa-pasteis, projeto-integrador and roleta-de-skins; find-internship answers looking for opportunities" },
           mpListAria: { pt: "Ir para a seção da playlist completa", en: "Go to the full playlist section" }
         };
 
@@ -3180,6 +3494,327 @@
         window.addEventListener('portfolio-lang', render);
         refresh();
         setInterval(refresh, 30000);
+      })();
+    </script>
+
+    <script>
+      (function () {
+        // Relógio local do hero: "Campina Grande, PB" com a hora ao
+        // vivo no fuso America/Fortaleza, atualizada a cada segundo.
+        // Usa Intl com timeZone fixo, então mostra a hora de lá
+        // mesmo se o visitante estiver em outro fuso.
+        var el = document.getElementById('localClock');
+        if (!el) return;
+        function tick() {
+          try {
+            el.textContent = new Intl.DateTimeFormat('pt-BR', {
+              timeZone: 'America/Fortaleza',
+              hour: '2-digit', minute: '2-digit', second: '2-digit',
+              hour12: false
+            }).format(new Date());
+          } catch (e) {
+            var d = new Date();
+            el.textContent = d.toLocaleTimeString('pt-BR', { hour12: false });
+          }
+        }
+        tick();
+        // Alinha o primeiro tique na virada do segundo pra o
+        // relógio não ficar dessincronizado do relógio do sistema.
+        setTimeout(function () {
+          tick();
+          setInterval(tick, 1000);
+        }, 1000 - (Date.now() % 1000) + 20);
+      })();
+    </script>
+
+    <script>
+      (function () {
+        // Fundo reativo ao mouse no hero: a grade de pontos
+        // (.hero-bg) se desloca seguindo o cursor. O movimento é interpolado
+        // (perseguição suave via requestAnimationFrame), nunca um
+        // salto direto. Só liga com mouse fino e sem reduced-motion:
+        // em telas de toque e pra quem prefere menos movimento, o
+        // fundo fica parado. Não interfere no crachá (que escuta o
+        // ponteiro no próprio hero, por cima) nem na bolinha do
+        // cursor (camada própria, z-index maior).
+        // O listener fica na janela, em fase de captura: assim ele
+        // recebe o movimento mesmo quando o ponteiro está sobre
+        // camadas filhas do hero que param a propagação do evento
+        // (o canvas do crachá, por exemplo) — com o listener só no
+        // hero, esses casos deixavam o fundo sem resposta. Fora do
+        // retângulo do hero, o alvo volta a zero e o fundo retorna
+        // suavemente ao centro.
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+        if (reduce || !finePointer) return;
+        var hero = document.getElementById('hero');
+        if (!hero) return;
+        var tx = 0, ty = 0;   // alvo: -1..1 a partir do centro do hero
+        var cx = 0, cy = 0;   // posição atual interpolada
+        var raf = null;
+        function clamp(v) { return Math.max(-1, Math.min(1, v)); }
+        function loop() {
+          cx += (tx - cx) * 0.085;
+          cy += (ty - cy) * 0.085;
+          hero.style.setProperty('--hx', cx.toFixed(3));
+          hero.style.setProperty('--hy', cy.toFixed(3));
+          if (Math.abs(tx - cx) > 0.002 || Math.abs(ty - cy) > 0.002) {
+            raf = requestAnimationFrame(loop);
+          } else {
+            raf = null;
+          }
+        }
+        function kick() { if (!raf) raf = requestAnimationFrame(loop); }
+        window.addEventListener('pointermove', function (e) {
+          if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+          var r = hero.getBoundingClientRect();
+          if (!r.width || !r.height) return;
+          if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) {
+            tx = 0; ty = 0;
+          } else {
+            tx = clamp(((e.clientX - r.left) / r.width - 0.5) * 2);
+            ty = clamp(((e.clientY - r.top) / r.height - 0.5) * 2);
+          }
+          kick();
+        }, { passive: true, capture: true });
+      })();
+    </script>
+
+    <script>
+      (function () {
+        // Terminal animado do hero: digita os comandos um a um (com
+        // o cursor piscando do CSS no fim da linha atual), mostra a
+        // saída de cada um, e recomeça em loop. As linhas existem
+        // nos dois idiomas e trocam junto com o botão PT/EN. Quem
+        // prefere menos movimento vê todas as linhas de uma vez,
+        // sem animação de digitação — e é esse mesmo conteúdo que
+        // já está no HTML pra quem está sem JS.
+        var body = document.getElementById('termBody');
+        if (!body) return;
+        var LINES = {
+          pt: [
+            { cmd: 'whoami', out: 'ian' },
+            { cmd: 'cat sobre-mim.txt', out: 'estudante de ADS na UEPB' },
+            { cmd: 'ls projetos', out: 'rafa-pasteis  projeto-integrador  roleta-de-skins' },
+            { cmd: './buscar-estagio --paraiba --remoto', out: 'buscando oportunidades...' }
+          ],
+          en: [
+            { cmd: 'whoami', out: 'ian' },
+            { cmd: 'cat about-me.txt', out: 'ADS student at UEPB' },
+            { cmd: 'ls projects', out: 'rafa-pasteis  projeto-integrador  roleta-de-skins' },
+            { cmd: './find-internship --paraiba --remote', out: 'looking for opportunities...' }
+          ]
+        };
+        function curLang() {
+          return document.documentElement.getAttribute('data-lang') === 'en' ? 'en' : 'pt';
+        }
+        function renderStatic() {
+          body.innerHTML = '';
+          LINES[curLang()].forEach(function (l) {
+            var c = document.createElement('div');
+            c.className = 'term-line';
+            var p = document.createElement('span');
+            p.className = 'prompt'; p.textContent = '$ ';
+            c.appendChild(p);
+            c.appendChild(document.createTextNode(l.cmd));
+            var o = document.createElement('div');
+            o.className = 'term-line';
+            var os = document.createElement('span');
+            os.className = 'out'; os.textContent = l.out;
+            o.appendChild(os);
+            body.appendChild(c);
+            body.appendChild(o);
+          });
+        }
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduce) {
+          renderStatic();
+          window.addEventListener('portfolio-lang', renderStatic);
+          return;
+        }
+        var timer = null;
+        var runId = 0;
+        function start() {
+          runId++;
+          var my = runId;
+          var lines = LINES[curLang()];
+          body.innerHTML = '';
+          var li = 0;        // comando atual
+          var ci = 0;        // caracteres digitados do comando atual
+          var phase = 'typing';
+          var cmdEl = null, cmdText = null, cursor = null;
+          function newCmdLine() {
+            var c = document.createElement('div');
+            c.className = 'term-line';
+            var p = document.createElement('span');
+            p.className = 'prompt'; p.textContent = '$ ';
+            cmdText = document.createTextNode('');
+            cursor = document.createElement('span');
+            cursor.className = 'term-cursor';
+            cursor.setAttribute('aria-hidden', 'true');
+            c.appendChild(p);
+            c.appendChild(cmdText);
+            c.appendChild(cursor);
+            body.appendChild(c);
+            cmdEl = c;
+          }
+          function showOut() {
+            var o = document.createElement('div');
+            o.className = 'term-line';
+            var os = document.createElement('span');
+            os.className = 'out'; os.textContent = lines[li].out;
+            o.appendChild(os);
+            body.appendChild(o);
+          }
+          function step() {
+            if (my !== runId) return;
+            if (phase === 'typing') {
+              ci++;
+              cmdText.nodeValue = lines[li].cmd.slice(0, ci);
+              if (ci >= lines[li].cmd.length) {
+                phase = 'output';
+                timer = setTimeout(step, 380);
+              } else {
+                timer = setTimeout(step, 52);
+              }
+            } else if (phase === 'output') {
+              if (cursor && cursor.parentNode) cursor.parentNode.removeChild(cursor);
+              showOut();
+              li++;
+              ci = 0;
+              if (li >= lines.length) {
+                phase = 'restart';
+                // Linha final vazia com o cursor, como um terminal
+                // esperando o próximo comando, antes de recomeçar.
+                newCmdLine();
+                timer = setTimeout(step, 3400);
+              } else {
+                phase = 'typing';
+                newCmdLine();
+                timer = setTimeout(step, 460);
+              }
+            } else { // restart
+              body.innerHTML = '';
+              li = 0; ci = 0; phase = 'typing';
+              newCmdLine();
+              timer = setTimeout(step, 400);
+            }
+          }
+          newCmdLine();
+          timer = setTimeout(step, 500);
+        }
+        start();
+        window.addEventListener('portfolio-lang', function () {
+          if (timer) clearTimeout(timer);
+          start();
+        });
+      })();
+    </script>
+
+    <script>
+      (function () {
+        // Linha da trajetória que se desenha + títulos palavra por
+        // palavra — os dois efeitos novos de rolagem.
+        //
+        // TRAJETÓRIA: a linha de destaque da timeline (.timeline::after)
+        // cresce conforme o visitante desce pela seção: a fração
+        // --tl-p é a posição de uma "linha de leitura" (68% da altura
+        // da janela) dentro da altura do trilho. Cada item acende
+        // (.is-lit no ponto e no ano) quando essa linha alcança o
+        // ponto dele, e apaga de novo se a rolagem voltar pra cima
+        // dele — o desenho acompanha a rolagem nos dois sentidos.
+        //
+        // TÍTULOS: cada h2 de seção (e o do contato) é dividido em
+        // palavras (.w-word) que entram uma de cada vez, em cascata,
+        // quando o título aparece na tela (.w-in, via
+        // IntersectionObserver, reversível igual ao reveal atual).
+        // O texto vem do conteúdo atual do h2, então funciona em PT
+        // e em EN: na troca de idioma, o script de idioma troca o
+        // textContent do h2 e dispara "portfolio-lang" — aqui as
+        // palavras são redivididas já no idioma novo, mantendo o
+        // estado .w-in de quem já estava na tela. O reveal atual
+        // (blur ao descer, nítido ao subir) é do contêiner
+        // (.sec-head/.contact) e não é tocado.
+        //
+        // Com prefers-reduced-motion, nada anima: a linha nasce
+        // inteira, todos os pontos acesos, e os títulos ficam com o
+        // texto direto, sem divisão em palavras.
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        /* ---------- linha da trajetória ---------- */
+        var timeline = document.querySelector('.timeline');
+        var tItems = timeline ? Array.prototype.slice.call(timeline.querySelectorAll('.t-item')) : [];
+        if (timeline && tItems.length) {
+          if (reduce) {
+            timeline.style.setProperty('--tl-p', '1');
+            tItems.forEach(function (item) { item.classList.add('is-lit'); });
+          } else {
+            timeline.classList.add('tl-anim');
+            var tlTicking = false;
+            var updateTimeline = function () {
+              tlTicking = false;
+              var rect = timeline.getBoundingClientRect();
+              if (!rect.height) return;
+              var trigger = window.innerHeight * 0.68;
+              // O trilho vai de 10px do topo a 10px do fim do contêiner
+              var p = (trigger - (rect.top + 10)) / (rect.height - 20);
+              if (p < 0) p = 0; else if (p > 1) p = 1;
+              timeline.style.setProperty('--tl-p', p.toFixed(4));
+              tItems.forEach(function (item) {
+                var r = item.getBoundingClientRect();
+                // Centro do ponto do item: ::before em top:8px, 12px de altura
+                item.classList.toggle('is-lit', trigger >= r.top + 14);
+              });
+            };
+            var onTlScroll = function () {
+              if (!tlTicking) { tlTicking = true; requestAnimationFrame(updateTimeline); }
+            };
+            window.addEventListener('scroll', onTlScroll, { passive: true });
+            window.addEventListener('resize', onTlScroll);
+            window.addEventListener('load', onTlScroll);
+            updateTimeline();
+          }
+        }
+
+        /* ---------- títulos palavra por palavra ---------- */
+        var titles = Array.prototype.slice.call(document.querySelectorAll('.sec-head h2, .contact h2'));
+        if (!titles.length || reduce) return;
+
+        function splitTitle(el) {
+          var wasIn = el.classList.contains('w-in');
+          var text = (el.textContent || '').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+          if (!text) return;
+          el.classList.add('w-title');
+          el.innerHTML = '';
+          text.split(' ').forEach(function (word, i) {
+            if (i > 0) el.appendChild(document.createTextNode(' '));
+            var s = document.createElement('span');
+            s.className = 'w-word';
+            s.style.setProperty('--wi', i);
+            s.textContent = word;
+            el.appendChild(s);
+          });
+          if (wasIn) el.classList.add('w-in');
+        }
+        titles.forEach(splitTitle);
+
+        if ('IntersectionObserver' in window) {
+          var wio = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+              entry.target.classList.toggle('w-in', entry.isIntersecting);
+            });
+          }, { threshold: 0.35, rootMargin: '-4% 0px -4% 0px' });
+          titles.forEach(function (t) { wio.observe(t); });
+        } else {
+          titles.forEach(function (t) { t.classList.add('w-in'); });
+        }
+
+        // Troca de idioma (PT/EN): o textContent do h2 já foi trocado
+        // pelo script de idioma quando este evento dispara — redivide
+        // as palavras no idioma novo, preservando quem está na tela.
+        window.addEventListener('portfolio-lang', function () {
+          titles.forEach(splitTitle);
+        });
       })();
     </script>
   </body>
