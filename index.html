@@ -586,22 +586,32 @@
          da palavra e o parallax dos prints são aplicados pelo script
          de parallax no fim do body, só com mouse fino e sem
          reduced-motion — sem ele, a palavra fica parada e os prints
-         ficam exatamente como sempre foram. */
+         ficam exatamente como sempre foram.
+         Pra palavra NUNCA cortar nas bordas: ela fica centralizada
+         na seção (left:50% + translate:-50% — a propriedade
+         "translate" é separada do "transform" que o parallax usa,
+         então os dois se somam sem brigar) e o script de parallax
+         mede a largura real de cada palavra e encolhe a fonte só o
+         necessário pra ela caber inteira na camada, já reservando
+         dos dois lados o espaço do deslize horizontal do parallax.
+         Vale pra todas as palavras, nos dois idiomas, no desktop e
+         no celular. O top de 26px dá respiro pro deslize vertical
+         do parallax (que sobe até ~21px) sem encostar no topo. */
       section,.contact{position:relative;isolation:isolate}
       .bg-word-clip{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:-1}
       .bg-word{
-        position:absolute;top:8px;white-space:nowrap;text-transform:uppercase;
+        position:absolute;top:26px;left:50%;translate:-50% 0;white-space:nowrap;text-transform:uppercase;
         font-family:"Bricolage Grotesque",sans-serif;font-weight:800;line-height:.85;letter-spacing:.01em;
         font-size:clamp(3.8rem,15vw,10.5rem);
         color:color-mix(in srgb, var(--ink) 6.5%, transparent);
       }
-      .bg-word--l{left:-.04em}
-      .bg-word--r{right:-.04em}
+      .bg-word--l{left:50%}
+      .bg-word--r{left:50%}
       .contact .bg-word{color:color-mix(in srgb, var(--dark-panel-ink) 7%, transparent)}
       /* No hero a palavra mora na camada de fundo que já existe
          (.hero-bg, recortada e atrás do conteúdo): "IAN" atrás do
-         título, maior que as das seções. */
-      .bg-word--hero{top:56px;left:-8px;font-size:clamp(6rem,19vw,14rem)}
+         título, maior que as das seções e também centralizada. */
+      .bg-word--hero{top:56px;font-size:clamp(6rem,19vw,14rem)}
       html.plx .bg-word{will-change:transform}
       /* Prints dos projetos com parallax: a imagem nasce ampliada
          (scale 1.16) pra poder deslizar na vertical dentro da moldura
@@ -1637,24 +1647,68 @@
         // Desligado em telas de toque (só liga com mouse fino) e
         // pra quem prefere menos movimento: nesses casos o script
         // nem marca o html.plx, as palavras ficam paradas e os
-        // prints ficam exatamente como sempre foram.
+        // prints ficam exatamente como sempre foram. O AJUSTE de
+        // tamanho das palavras, porém, roda sempre (inclusive no
+        // celular e com reduced-motion): é ele que garante que
+        // nenhuma palavra gigante corte nas bordas da tela.
         var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-        if (reduce || !finePointer) return;
-        document.documentElement.classList.add('plx');
+        var plxOn = !reduce && finePointer;
 
         var words = [];
         document.querySelectorAll('.bg-word-clip').forEach(function (clip) {
           var w = clip.querySelector('.bg-word');
           if (w && clip.parentElement) {
-            words.push({ el: w, host: clip.parentElement, dir: parseFloat(w.getAttribute('data-dir')) || 1 });
+            words.push({ el: w, host: clip.parentElement, clip: clip, dir: parseFloat(w.getAttribute('data-dir')) || 1 });
           }
         });
         var hero = document.getElementById('hero');
         var heroWord = document.querySelector('.bg-word--hero');
         if (hero && heroWord) {
-          words.push({ el: heroWord, host: hero, dir: parseFloat(heroWord.getAttribute('data-dir')) || 1 });
+          words.push({ el: heroWord, host: hero, clip: heroWord.parentElement, dir: parseFloat(heroWord.getAttribute('data-dir')) || 1 });
         }
+
+        // Ajuste das palavras gigantes: mede a largura real de cada
+        // palavra na fonte cheia do CSS e, se ela passar da largura
+        // disponível na camada, encolhe a fonte na proporção exata
+        // pra caber inteira — nunca aumenta além do tamanho do CSS.
+        // A largura disponível já desconta, dos dois lados, o
+        // deslize máximo do parallax (1.3 * 64px ≈ 84px) mais um
+        // respiro, pra nem no extremo do deslize a palavra encostar
+        // na borda. Sem parallax (celular/toque/reduced-motion),
+        // desconta só o respiro. Roda na abertura, ao redimensionar,
+        // quando a fonte web carrega (as medidas mudam) e a cada
+        // troca de idioma (as palavras mudam: "FORA DO CÓDIGO" x
+        // "BEYOND THE CODE", "HABILIDADES" x "SKILLS"...).
+        function fitWords() {
+          var margin = plxOn ? (84 + 14) * 2 : 28;
+          words.forEach(function (item) {
+            var el = item.el;
+            el.style.fontSize = '';
+            var avail = (item.clip ? item.clip.clientWidth : 0) - margin;
+            var natural = el.offsetWidth;
+            if (!avail || !natural) return;
+            if (natural > avail) {
+              var base = parseFloat(window.getComputedStyle(el).fontSize);
+              if (base > 0) el.style.fontSize = (base * avail / natural).toFixed(1) + 'px';
+            }
+          });
+        }
+        var fitQueued = false;
+        function queueFit() {
+          if (fitQueued) return;
+          fitQueued = true;
+          requestAnimationFrame(function () { fitQueued = false; fitWords(); });
+        }
+        window.addEventListener('resize', queueFit);
+        window.addEventListener('load', queueFit);
+        window.addEventListener('portfolio-lang', queueFit);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(queueFit);
+        fitWords();
+
+        if (!plxOn) return;
+        document.documentElement.classList.add('plx');
+
         var shots = Array.prototype.slice.call(document.querySelectorAll('.proj-shot img'));
         var dots = document.querySelector('.hero-dots');
 
