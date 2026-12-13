@@ -564,6 +564,34 @@
       .about-grid p{color:var(--ink-2)}
       .about-grid p + p{margin-top:10px}
 
+      /* Disciplinas do semestre: bloco compacto de largura total
+         logo abaixo dos dois painéis do Sobre — as 8 disciplinas
+         de 2026.2 em grade numerada (4 colunas no desktop, 2 no
+         tablet/celular e 1 no celular bem estreito), no mesmo
+         visual de painel e selos do resto da página. */
+      .semester{
+        margin-top:20px;background:var(--surface);border:1px solid var(--line);
+        border-radius:var(--radius);padding:26px;
+      }
+      .semester-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+      .semester-head h3{font-size:1.18rem}
+      .semester-head span{font-family:"JetBrains Mono",monospace;font-size:.8rem;font-weight:600;color:var(--ink-3)}
+      .course-list{
+        list-style:none;margin:18px 0 0;padding:0;
+        display:grid;grid-template-columns:repeat(4,1fr);gap:10px;
+      }
+      @media (max-width:900px){.course-list{grid-template-columns:repeat(2,1fr)}}
+      @media (max-width:420px){.course-list{grid-template-columns:1fr}}
+      .course-list li{
+        display:flex;gap:10px;align-items:flex-start;
+        background:var(--surface-2);border:1px solid var(--line);border-radius:13px;
+        padding:12px 14px;color:var(--ink-2);font-size:.93rem;line-height:1.45;
+      }
+      .course-list .num{
+        font-family:"JetBrains Mono",monospace;font-size:.76rem;font-weight:600;
+        color:var(--accent);padding-top:3px;flex:none;
+      }
+
       /* ---------- projects ---------- */
       .duo{
         background:var(--surface);border:1px solid var(--line);border-radius:26px;
@@ -1410,7 +1438,7 @@
             <h1 data-reveal>Ian Enilson dos Santos Silva
               <span class="thin"><span class="sr-only" data-i18n="heroSubFull">Estudante de Análise e Desenvolvimento de Sistemas na UEPB, construindo projetos web de verdade — do cardápio de uma lanchonete a um debate acadêmico sobre loot boxes.</span><span class="type-line" aria-hidden="true"><span class="typed" id="typedText">estudante de ADS</span><span class="type-caret"></span></span></span>
             </h1>
-            <p class="hero-lede" data-reveal data-i18n="heroLede">Estou no semestre 2026.2, cursando Estruturas de Dados, e publico meus projetos no GitHub e na Vercel. Gosto de transformar ideia em página funcionando: com pedido, estoque, inventário e saldo — não só uma tela bonita.</p>
+            <p class="hero-lede" data-reveal data-i18n="heroLede">Estou no semestre 2026.2, cursando oito disciplinas, e publico meus projetos no GitHub e na Vercel. Gosto de transformar ideia em página funcionando: com pedido, estoque, inventário e saldo — não só uma tela bonita.</p>
             <div class="hero-ctas" data-reveal>
               <a class="btn btn-primary" href="#projetos">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></svg>
@@ -1472,7 +1500,7 @@
         <div class="strip" data-reveal aria-label="Destaques" data-i18n-aria="stripAria">
           <div class="strip-in">
             <div><b>UEPB — ADS</b><span data-i18n="strip1Sub">Graduação em andamento</span></div>
-            <div><b data-i18n="strip2Title">Estruturas de Dados</b><span data-i18n="strip2Sub">Disciplina atual, 2026.2</span></div>
+            <div><b data-i18n="strip2Title">8 disciplinas</b><span data-i18n="strip2Sub">Neste semestre, 2026.2</span></div>
             <div><b>DevFest Recife 2026</b><span data-i18n="strip3Sub">Participante — GDG Recife</span></div>
             <div><b data-i18n="strip4Title">Web na prática</b><span data-i18n="strip4Sub">Projetos reais, publicados</span></div>
           </div>
@@ -1489,7 +1517,7 @@
         <div class="about-grid" data-reveal-group>
           <div class="panel" data-reveal="left">
             <h3 data-i18n="aboutP1Title">Na faculdade</h3>
-            <p data-i18n="aboutP1a">Curso Análise e Desenvolvimento de Sistemas na UEPB e estou no semestre 2026.2. No momento, meu foco de estudo é Estruturas de Dados — listas, pilhas, filas, árvores e o que mais a disciplina trouxer.</p>
+            <p data-i18n="aboutP1a">Curso Análise e Desenvolvimento de Sistemas na UEPB e estou no semestre 2026.2, cursando oito disciplinas — de Estruturas de Dados e Algoritmos a Bancos de Dados e Programação Orientada a Objetos (Java). A lista completa está logo abaixo.</p>
             <p data-i18n="aboutP1b">Também participo da comunidade: estive no DevFest Recife 2026, organizado pelo GDG Recife, acompanhando de perto o que a área está discutindo.</p>
           </div>
           <div class="panel" data-reveal="right">
@@ -1497,6 +1525,22 @@
             <p data-i18n="aboutP2a">Construo projetos web e publico tudo no GitHub — já são 21 repositórios públicos desde 2022. Meus projetos mais recentes resolvem problemas concretos: a operação de uma lanchonete e um tema de debate da própria faculdade.</p>
             <p data-i18n="aboutP2b">Estou em busca da primeira oportunidade como estagiário ou desenvolvedor júnior, na Paraíba ou em trabalho remoto.</p>
           </div>
+        </div>
+        <div class="semester" data-reveal>
+          <div class="semester-head">
+            <h3 data-i18n="semesterTitle">Neste semestre</h3>
+            <span data-i18n="semesterSub">2026.2 · ADS na UEPB</span>
+          </div>
+          <ul class="course-list">
+            <li><span class="num" aria-hidden="true">01</span><span data-i18n="course1">Sistemas Operacionais e Servidores</span></li>
+            <li><span class="num" aria-hidden="true">02</span><span data-i18n="course2">Estruturas de Dados e Algoritmos</span></li>
+            <li><span class="num" aria-hidden="true">03</span><span data-i18n="course3">Projeto Integrador e Prática Profissional II</span></li>
+            <li><span class="num" aria-hidden="true">04</span><span data-i18n="course4">Bancos de Dados Relacionais e Não-Relacionais</span></li>
+            <li><span class="num" aria-hidden="true">05</span><span data-i18n="course5">Programação Orientada a Objetos (Java)</span></li>
+            <li><span class="num" aria-hidden="true">06</span><span data-i18n="course6">Empreendedorismo</span></li>
+            <li><span class="num" aria-hidden="true">07</span><span data-i18n="course7">Cálculo Diferencial e Integral</span></li>
+            <li><span class="num" aria-hidden="true">08</span><span data-i18n="course8">Modelagem e Análise de Sistemas</span></li>
+          </ul>
         </div>
       </section>
 
@@ -1652,8 +1696,8 @@
           <div class="skill" data-reveal>
             <div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3"/></svg></div>
             <h3 data-i18n="skill2Title">Estruturas de Dados</h3>
-            <p data-i18n="skill2Desc">Disciplina atual do semestre 2026.2 na UEPB: o estudo de como organizar e manipular dados de forma eficiente.</p>
-            <div class="skill-evidence"><span class="ev-label" data-i18n="skillEvLabel">Evidência</span><span data-i18n="skill2Ev">ADS na UEPB, semestre 2026.2: é a disciplina que estou cursando agora.</span></div>
+            <p data-i18n="skill2Desc">Uma das disciplinas do semestre 2026.2 na UEPB: o estudo de como organizar e manipular dados de forma eficiente.</p>
+            <div class="skill-evidence"><span class="ev-label" data-i18n="skillEvLabel">Evidência</span><span data-i18n="skill2Ev">ADS na UEPB, semestre 2026.2: uma das oito disciplinas que estou cursando agora.</span></div>
           </div>
           <div class="skill" data-reveal>
             <div class="dot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="8" r="3"/><path d="M6 9v6"/><path d="M18 11a9 9 0 0 1-9 9"/></svg></div>
@@ -1700,7 +1744,7 @@
           <div class="t-item" data-reveal>
             <div class="t-year">2026</div>
             <h3 data-i18n="t2Title">Comecei ADS na UEPB</h3>
-            <p data-i18n="t2Desc">Começo a graduação em Análise e Desenvolvimento de Sistemas na Universidade Estadual da Paraíba (UEPB). Estou no semestre 2026.2, cursando Estruturas de Dados — e é da faculdade que nascem o Projeto Integrador sobre loot boxes e a Roleta de Skins, sua versão jogável.</p>
+            <p data-i18n="t2Desc">Começo a graduação em Análise e Desenvolvimento de Sistemas na Universidade Estadual da Paraíba (UEPB). Estou no semestre 2026.2, cursando oito disciplinas — e é da faculdade que nascem o Projeto Integrador sobre loot boxes e a Roleta de Skins, sua versão jogável.</p>
           </div>
           <div class="t-item" data-reveal>
             <div class="t-year">2026</div>
@@ -1910,7 +1954,7 @@
 
         <section>
           <h3 data-i18n="rEduTitle">Formação</h3>
-          <p data-i18n-html="rEdu"><strong>Análise e Desenvolvimento de Sistemas</strong> — Universidade Estadual da Paraíba (UEPB), graduação em andamento, semestre 2026.2. Disciplina atual em destaque: Estruturas de Dados.</p>
+          <p data-i18n-html="rEdu"><strong>Análise e Desenvolvimento de Sistemas</strong> — Universidade Estadual da Paraíba (UEPB), graduação em andamento, semestre 2026.2, com oito disciplinas — entre elas Estruturas de Dados e Algoritmos, Bancos de Dados Relacionais e Não-Relacionais e Programação Orientada a Objetos (Java).</p>
         </section>
 
         <section>
@@ -1938,7 +1982,7 @@
             <li data-i18n-html="rSkill1"><strong>HTML, CSS e JavaScript</strong> — base dos três projetos publicados: páginas completas, com lógica de pedidos, inventário, saldo e interação, tudo no navegador.</li>
             <li data-i18n-html="rSkill2"><strong>Git e GitHub</strong> — versionamento de tudo que construo: 21 repositórios públicos no perfil Twenzy15, ativo desde 2022.</li>
             <li data-i18n-html="rSkill3"><strong>Publicação na Vercel</strong> — os três projetos em destaque publicados e acessíveis.</li>
-            <li data-i18n-html="rSkill4"><strong>Estruturas de Dados</strong> — disciplina atual do semestre 2026.2 na UEPB: organizar e manipular dados de forma eficiente.</li>
+            <li data-i18n-html="rSkill4"><strong>Estruturas de Dados</strong> — uma das disciplinas do semestre 2026.2 na UEPB: organizar e manipular dados de forma eficiente.</li>
             <li data-i18n-html="rSkill5"><strong>Pesquisa e escrita técnica</strong> — no Projeto Integrador: levantamento sobre loot boxes, comparação com jogos de azar e acompanhamento de legislação.</li>
           </ul>
         </section>
@@ -3710,7 +3754,7 @@
           heroGoalB: { pt: "estágio em ADS", en: "ADS internship" },
           heroGoalC: { pt: "— na Paraíba ou remoto", en: "— in Paraíba or remote" },
           heroSubFull: { pt: "Estudante de Análise e Desenvolvimento de Sistemas na UEPB, construindo projetos web de verdade — do cardápio de uma lanchonete a um debate acadêmico sobre loot boxes.", en: "Systems Analysis and Development student at UEPB, building real web projects — from a snack bar's menu to an academic debate about loot boxes." },
-          heroLede: { pt: "Estou no semestre 2026.2, cursando Estruturas de Dados, e publico meus projetos no GitHub e na Vercel. Gosto de transformar ideia em página funcionando: com pedido, estoque, inventário e saldo — não só uma tela bonita.", en: "I'm in the 2026.2 term, studying Data Structures, and I publish my projects on GitHub and Vercel. I like turning an idea into a working page: with orders, stock, inventory and balance — not just a pretty screen." },
+          heroLede: { pt: "Estou no semestre 2026.2, cursando oito disciplinas, e publico meus projetos no GitHub e na Vercel. Gosto de transformar ideia em página funcionando: com pedido, estoque, inventário e saldo — não só uma tela bonita.", en: "I'm in the 2026.2 term, taking eight courses, and I publish my projects on GitHub and Vercel. I like turning an idea into a working page: with orders, stock, inventory and balance — not just a pretty screen." },
           ctaProjects: { pt: "Ver projetos", en: "See projects" },
           ctaResume: { pt: "Baixar currículo", en: "Download résumé" },
           badgeAria: { pt: "Crachá de Ian Enilson — clicar abre o perfil no GitHub", en: "Ian Enilson's badge — click to open his GitHub profile" },
@@ -3719,8 +3763,8 @@
           badgeGhSr: { pt: "Abrir perfil no GitHub", en: "Open GitHub profile" },
           stripAria: { pt: "Destaques", en: "Highlights" },
           strip1Sub: { pt: "Graduação em andamento", en: "Degree in progress" },
-          strip2Title: { pt: "Estruturas de Dados", en: "Data Structures" },
-          strip2Sub: { pt: "Disciplina atual, 2026.2", en: "Current course, 2026.2" },
+          strip2Title: { pt: "8 disciplinas", en: "8 courses" },
+          strip2Sub: { pt: "Neste semestre, 2026.2", en: "This term, 2026.2" },
           strip3Sub: { pt: "Participante — GDG Recife", en: "Attendee — GDG Recife" },
           strip4Title: { pt: "Web na prática", en: "The web in practice" },
           strip4Sub: { pt: "Projetos reais, publicados", en: "Real, published projects" },
@@ -3734,11 +3778,21 @@
           aboutKicker: { pt: "// sobre", en: "// about" },
           aboutTitle: { pt: "Quem eu sou", en: "Who I am" },
           aboutP1Title: { pt: "Na faculdade", en: "At university" },
-          aboutP1a: { pt: "Curso Análise e Desenvolvimento de Sistemas na UEPB e estou no semestre 2026.2. No momento, meu foco de estudo é Estruturas de Dados — listas, pilhas, filas, árvores e o que mais a disciplina trouxer.", en: "I study Systems Analysis and Development at UEPB and I'm in the 2026.2 term. Right now, my study focus is Data Structures — lists, stacks, queues, trees and whatever else the course brings." },
+          aboutP1a: { pt: "Curso Análise e Desenvolvimento de Sistemas na UEPB e estou no semestre 2026.2, cursando oito disciplinas — de Estruturas de Dados e Algoritmos a Bancos de Dados e Programação Orientada a Objetos (Java). A lista completa está logo abaixo.", en: "I study Systems Analysis and Development at UEPB and I'm in the 2026.2 term, taking eight courses — from Data Structures and Algorithms to Databases and Object-Oriented Programming (Java). The full list is right below." },
           aboutP1b: { pt: "Também participo da comunidade: estive no DevFest Recife 2026, organizado pelo GDG Recife, acompanhando de perto o que a área está discutindo.", en: "I also take part in the community: I went to DevFest Recife 2026, organized by GDG Recife, following closely what the field is talking about." },
           aboutP2Title: { pt: "Fora da sala de aula", en: "Outside the classroom" },
           aboutP2a: { pt: "Construo projetos web e publico tudo no GitHub — já são 21 repositórios públicos desde 2022. Meus projetos mais recentes resolvem problemas concretos: a operação de uma lanchonete e um tema de debate da própria faculdade.", en: "I build web projects and publish everything on GitHub — 21 public repositories since 2022. My latest projects solve concrete problems: a snack bar's day-to-day operation and a debate topic from university itself." },
           aboutP2b: { pt: "Estou em busca da primeira oportunidade como estagiário ou desenvolvedor júnior, na Paraíba ou em trabalho remoto.", en: "I'm looking for my first opportunity as an intern or junior developer, in Paraíba or working remotely." },
+          semesterTitle: { pt: "Neste semestre", en: "This term" },
+          semesterSub: { pt: "2026.2 · ADS na UEPB", en: "2026.2 · ADS at UEPB" },
+          course1: { pt: "Sistemas Operacionais e Servidores", en: "Operating Systems and Servers" },
+          course2: { pt: "Estruturas de Dados e Algoritmos", en: "Data Structures and Algorithms" },
+          course3: { pt: "Projeto Integrador e Prática Profissional II", en: "Integrative Project and Professional Practice II" },
+          course4: { pt: "Bancos de Dados Relacionais e Não-Relacionais", en: "Relational and Non-Relational Databases" },
+          course5: { pt: "Programação Orientada a Objetos (Java)", en: "Object-Oriented Programming (Java)" },
+          course6: { pt: "Empreendedorismo", en: "Entrepreneurship" },
+          course7: { pt: "Cálculo Diferencial e Integral", en: "Differential and Integral Calculus" },
+          course8: { pt: "Modelagem e Análise de Sistemas", en: "Systems Modeling and Analysis" },
           projKicker: { pt: "// projetos", en: "// projects" },
           projTitle: { pt: "Projetos em destaque", en: "Featured projects" },
           projIntro: { pt: "Três projetos publicados, cada um com o problema, as decisões e o resultado. Dois deles nasceram juntos e se completam — um explica um tema, o outro deixa você vivê-lo.", en: "Three published projects, each with its problem, decisions and result. Two of them were born together and complete each other — one explains a topic, the other lets you live it." },
@@ -3793,7 +3847,7 @@
           skillsIntro: { pt: "Nada de lista solta: cada habilidade vem com a evidência do lado — onde ela aparece de verdade.", en: "No loose list: each skill comes with its evidence beside it — where it actually shows up." },
           skill1Desc: { pt: "Base dos três projetos em destaque: páginas completas, com lógica de pedidos, inventário, saldo e interação — tudo no navegador.", en: "The base of the three featured projects: complete pages, with order, inventory, balance and interaction logic — all in the browser." },
           skill2Title: { pt: "Estruturas de Dados", en: "Data Structures" },
-          skill2Desc: { pt: "Disciplina atual do semestre 2026.2 na UEPB: o estudo de como organizar e manipular dados de forma eficiente.", en: "Current course of the 2026.2 term at UEPB: the study of how to organize and handle data efficiently." },
+          skill2Desc: { pt: "Uma das disciplinas do semestre 2026.2 na UEPB: o estudo de como organizar e manipular dados de forma eficiente.", en: "One of the courses of the 2026.2 term at UEPB: the study of how to organize and handle data efficiently." },
           skill3Title: { pt: "Git e GitHub", en: "Git and GitHub" },
           skill3Desc: { pt: "Versionamento de tudo que construo, do primeiro commit ao projeto publicado.", en: "Version control for everything I build, from the first commit to the published project." },
           skill4Title: { pt: "Publicação na Vercel", en: "Publishing on Vercel" },
@@ -3804,7 +3858,7 @@
           skill6Desc: { pt: "Aprendo também fora da sala: eventos da área e trabalho em grupo.", en: "I also learn outside the classroom: industry events and group work." },
           skillEvLabel: { pt: "Evidência", en: "Evidence" },
           skill1Ev: { pt: "Os três projetos acima, publicados — um deles em uso real por uma pastelaria.", en: "The three projects above, published — one of them in real use by a pastelaria." },
-          skill2Ev: { pt: "ADS na UEPB, semestre 2026.2: é a disciplina que estou cursando agora.", en: "ADS at UEPB, 2026.2 term: it is the course I am taking right now." },
+          skill2Ev: { pt: "ADS na UEPB, semestre 2026.2: uma das oito disciplinas que estou cursando agora.", en: "ADS at UEPB, 2026.2 term: one of the eight courses I am taking right now." },
           skill3Ev: { pt: "Perfil <a href=\"https://github.com/Twenzy15\" target=\"_blank\" rel=\"noopener\">Twenzy15 no GitHub</a>: 21 repositórios públicos, ativo desde 2022.", en: "The <a href=\"https://github.com/Twenzy15\" target=\"_blank\" rel=\"noopener\">Twenzy15 profile on GitHub</a>: 21 public repositories, active since 2022." },
           skill4Ev: { pt: "No ar agora: <a href=\"https://rafa-pasteis.vercel.app\" target=\"_blank\" rel=\"noopener\">rafa-pasteis</a>, <a href=\"https://loot-boxes-debate.vercel.app\" target=\"_blank\" rel=\"noopener\">loot-boxes-debate</a> e <a href=\"https://roleta-de-skins.vercel.app\" target=\"_blank\" rel=\"noopener\">roleta-de-skins</a>.", en: "Live right now: <a href=\"https://rafa-pasteis.vercel.app\" target=\"_blank\" rel=\"noopener\">rafa-pasteis</a>, <a href=\"https://loot-boxes-debate.vercel.app\" target=\"_blank\" rel=\"noopener\">loot-boxes-debate</a> and <a href=\"https://roleta-de-skins.vercel.app\" target=\"_blank\" rel=\"noopener\">roleta-de-skins</a>." },
           skill5Ev: { pt: "O <a href=\"https://loot-boxes-debate.vercel.app\" target=\"_blank\" rel=\"noopener\">site do Projeto Integrador</a>: levantamento sobre loot boxes, comparação com jogos de azar e acompanhamento da legislação.", en: "The <a href=\"https://loot-boxes-debate.vercel.app\" target=\"_blank\" rel=\"noopener\">Projeto Integrador website</a>: a survey on loot boxes, a comparison with gambling and following the legislation." },
@@ -3814,7 +3868,7 @@
           t1Title: { pt: "Entrei no GitHub", en: "Joined GitHub" },
           t1Desc: { pt: "Crio minha conta no GitHub (Twenzy15) e começo a publicar código. Hoje são 21 repositórios públicos.", en: "I create my GitHub account (Twenzy15) and start publishing code. Today there are 21 public repositories." },
           t2Title: { pt: "Comecei ADS na UEPB", en: "Started ADS at UEPB" },
-          t2Desc: { pt: "Começo a graduação em Análise e Desenvolvimento de Sistemas na Universidade Estadual da Paraíba (UEPB). Estou no semestre 2026.2, cursando Estruturas de Dados — e é da faculdade que nascem o Projeto Integrador sobre loot boxes e a Roleta de Skins, sua versão jogável.", en: "I start the Systems Analysis and Development degree at the State University of Paraíba (UEPB). I'm in the 2026.2 term, studying Data Structures — and university is where Projeto Integrador, about loot boxes, and Roleta de Skins, its playable version, were born." },
+          t2Desc: { pt: "Começo a graduação em Análise e Desenvolvimento de Sistemas na Universidade Estadual da Paraíba (UEPB). Estou no semestre 2026.2, cursando oito disciplinas — e é da faculdade que nascem o Projeto Integrador sobre loot boxes e a Roleta de Skins, sua versão jogável.", en: "I start the Systems Analysis and Development degree at the State University of Paraíba (UEPB). I'm in the 2026.2 term, taking eight courses — and university is where Projeto Integrador, about loot boxes, and Roleta de Skins, its playable version, were born." },
           t3Desc: { pt: "Participo do DevFest Recife 2026, organizado pelo GDG Recife, acompanhando de perto o que a comunidade de tecnologia está discutindo. No mesmo ano, publico na Vercel o Rafa Lanches, o Projeto Integrador e a Roleta de Skins.", en: "I take part in DevFest Recife 2026, organized by GDG Recife, following closely what the tech community is discussing. In the same year, I publish Rafa Lanches, Projeto Integrador and Roleta de Skins on Vercel." },
           offcodeKicker: { pt: "// fora do código", en: "// beyond the code" },
           offcodeTitle: { pt: "Fora do código", en: "Beyond the code" },
@@ -3854,7 +3908,7 @@
           rObjectiveTitle: { pt: "Objetivo", en: "Objective" },
           rObjective: { pt: "Estágio em tecnologia, com foco em desenvolvimento web, na Paraíba ou remoto. Curso ADS na UEPB (semestre 2026.2) e já publiquei três projetos web completos — do sistema de uma lanchonete real a um site acadêmico sobre loot boxes.", en: "A tech internship focused on web development, in Paraíba or remote. I study ADS at UEPB (2026.2 term) and have already published three complete web projects — from a real snack bar's management system to an academic site about loot boxes." },
           rEduTitle: { pt: "Formação", en: "Education" },
-          rEdu: { pt: "<strong>Análise e Desenvolvimento de Sistemas</strong> — Universidade Estadual da Paraíba (UEPB), graduação em andamento, semestre 2026.2. Disciplina atual em destaque: Estruturas de Dados.", en: "<strong>Systems Analysis and Development</strong> — Universidade Estadual da Paraíba (UEPB), degree in progress, 2026.2 term. Current course in focus: Data Structures." },
+          rEdu: { pt: "<strong>Análise e Desenvolvimento de Sistemas</strong> — Universidade Estadual da Paraíba (UEPB), graduação em andamento, semestre 2026.2, com oito disciplinas — entre elas Estruturas de Dados e Algoritmos, Bancos de Dados Relacionais e Não-Relacionais e Programação Orientada a Objetos (Java).", en: "<strong>Systems Analysis and Development</strong> — Universidade Estadual da Paraíba (UEPB), degree in progress, 2026.2 term, with eight courses — including Data Structures and Algorithms, Relational and Non-Relational Databases and Object-Oriented Programming (Java)." },
           rProjTitle: { pt: "Projetos publicados", en: "Published projects" },
           rProj1Desc: { pt: "Site e sistema de gestão para uma lanchonete real: cardápio digital, pedidos em andamento e finalizados, controle de estoque, vendas e total do dia, pagamento via Pix e histórico financeiro com relatórios por período.", en: "Website and management system for a real snack bar: digital menu, ongoing and finished orders, stock control, daily sales and totals, Pix payments and financial history with reports by period." },
           rProj2Desc: { pt: "Site educativo criado por estudantes de ADS da UEPB que explica o funcionamento das loot boxes em jogos digitais, compara o tema com jogos de azar e acompanha notícias, legislação e a linha do tempo da regulamentação.", en: "Educational site built by ADS students at UEPB explaining how loot boxes work in digital games, comparing the topic with gambling and tracking news, legislation and the regulation timeline." },
@@ -3863,7 +3917,7 @@
           rSkill1: { pt: "<strong>HTML, CSS e JavaScript</strong> — base dos três projetos publicados: páginas completas, com lógica de pedidos, inventário, saldo e interação, tudo no navegador.", en: "<strong>HTML, CSS and JavaScript</strong> — the foundation of all three published projects: complete pages with order, inventory, balance and interaction logic, all in the browser." },
           rSkill2: { pt: "<strong>Git e GitHub</strong> — versionamento de tudo que construo: 21 repositórios públicos no perfil Twenzy15, ativo desde 2022.", en: "<strong>Git and GitHub</strong> — version control for everything I build: 21 public repositories on the Twenzy15 profile, active since 2022." },
           rSkill3: { pt: "<strong>Publicação na Vercel</strong> — os três projetos em destaque publicados e acessíveis.", en: "<strong>Deploying on Vercel</strong> — all three featured projects published and accessible." },
-          rSkill4: { pt: "<strong>Estruturas de Dados</strong> — disciplina atual do semestre 2026.2 na UEPB: organizar e manipular dados de forma eficiente.", en: "<strong>Data Structures</strong> — current course in the 2026.2 term at UEPB: organizing and handling data efficiently." },
+          rSkill4: { pt: "<strong>Estruturas de Dados</strong> — uma das disciplinas do semestre 2026.2 na UEPB: organizar e manipular dados de forma eficiente.", en: "<strong>Data Structures</strong> — one of the courses in the 2026.2 term at UEPB: organizing and handling data efficiently." },
           rSkill5: { pt: "<strong>Pesquisa e escrita técnica</strong> — no Projeto Integrador: levantamento sobre loot boxes, comparação com jogos de azar e acompanhamento de legislação.", en: "<strong>Research and technical writing</strong> — in Projeto Integrador: research on loot boxes, comparison with gambling and tracking legislation." },
           rCommTitle: { pt: "Comunidade", en: "Community" },
           rComm: { pt: "<strong>DevFest Recife 2026</strong> — participante do evento organizado pelo GDG Recife. Projetos acadêmicos feitos em grupo na UEPB.", en: "<strong>DevFest Recife 2026</strong> — attendee at the event organized by GDG Recife. Group academic projects at UEPB." },
